@@ -69,7 +69,7 @@ function Trajectory({ game, history }: { game: Game; history: Season[] }) {
   return (
     <ol ref={strip} aria-label="Tu trayectoria" className="flex gap-2 overflow-x-auto px-3 py-1">
       {history.map((s) => (
-        <li key={s.year} className="flex w-16 shrink-0 flex-col items-center rounded-md border-2 border-white bg-linear-to-br from-slate-100 to-slate-300 py-1 text-slate-900 odd:-rotate-2 even:rotate-2">
+        <li key={s.year} className="flex w-16 shrink-0 flex-col items-center rounded-md border-2 border-white bg-linear-to-br from-slate-100 to-slate-300 py-1 text-slate-900">
           <Crest club={game.world.clubs.find((k) => k.id === s.clubId)} size={30} />
           <b className="font-marcador text-base leading-tight">{s.age}</b>
           <span className="text-[10px]">{s.titles.length ? '★'.repeat(Math.min(3, s.titles.length)) : `${s.matches} PJ`}</span>
