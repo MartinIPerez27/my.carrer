@@ -42,12 +42,14 @@ export function playSeason(c: Career, world: World): Season {
   const leaguePosition = table.findIndex((k) => k.id === club.id) + 1;
   const titles: string[] = [];
   const awards: string[] = [];
-  if (leaguePosition === 1) titles.push(league.name);
+  // Una liga incompleta (hoy Brasil, con un solo club) no reparte título ni cupo a copas.
+  const complete = table.length >= 8;
+  if (complete && leaguePosition === 1) titles.push(league.name);
 
   // Copa continental: solo los fuertes de primera división llegan y alguno la gana.
   const cup = league.tier === 1 && UEFA.includes(league.country) ? 'Champions League'
     : league.tier === 1 && CONMEBOL.includes(league.country) ? 'Copa Libertadores' : null;
-  if (cup && leaguePosition <= 4) {
+  if (cup && complete && leaguePosition <= 4) {
     const top = cup === 'Champions League' ? 84 : 76;
     if (rand(c) < clamp(0.08 + (club.strength + boost - top) * 0.04, 0.02, 0.3)) titles.push(cup);
   }
