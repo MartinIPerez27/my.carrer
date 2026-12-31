@@ -44,6 +44,8 @@ export interface Season {
   age: number;
   clubId: number;
   leagueId: number;
+  /** Nombre de la liga de esa temporada (opcional: las partidas viejas no lo tienen). */
+  leagueName?: string;
   role: Role;
   matches: number;
   goals: number;
@@ -54,6 +56,10 @@ export interface Season {
   titles: string[];
   awards: string[];
   move?: 'ascenso' | 'descenso';
+  /** Selección. Opcionales porque las partidas viejas no los tienen. */
+  caps?: number;
+  natGoals?: number;
+  worldCupGoals?: number;
 }
 
 export type Archetype = 'goleador' | 'creador' | 'todoterreno';

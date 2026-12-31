@@ -7,6 +7,7 @@ import type { Career } from '../types';
 import { Button, useToast } from './bits';
 import { CareerScreen } from './Career';
 import { Create } from './Create';
+import { Records } from './Records';
 import { Summary } from './Summary';
 
 type Tab = 'nueva' | 'carrera' | 'salon' | 'ajustes';
@@ -104,6 +105,7 @@ export function App({ game }: { game: Game }) {
                 </button>
               );
             })}
+            <Records careers={career ? [career, ...hall] : hall} world={game.world} />
           </div>
         ))}
 

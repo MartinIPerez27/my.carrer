@@ -1,10 +1,7 @@
 import type { Career, Club, Position, Role, Season, World } from '../types';
 import { clamp, int, rand } from './rng';
+import { clubCups, ELITE, nationalYear } from './tournaments';
 import { clubById, leagueOf, playLeagues } from './world';
-
-const UEFA = ['España', 'Inglaterra', 'Italia', 'Alemania', 'Francia', 'Portugal', 'Países Bajos', 'Bélgica', 'Escocia', 'Turquía'];
-const CONMEBOL = ['Argentina', 'Brasil', 'Uruguay', 'Colombia', 'Chile', 'Paraguay', 'Perú', 'Ecuador', 'Bolivia', 'Venezuela'];
-const NATIONS_UEFA = ['Spain', 'England', 'Italy', 'Germany', 'France', 'Portugal', 'Holland', 'Belgium', 'Scotland', 'Turkey'];
 
 /** Nivel con el que realmente rinde: calidad, cabeza y piernas. */
 export const effective = (c: Career) => c.attrs.ovr + (c.attrs.confidence - 50) * 0.1 + (c.attrs.fitness - 75) * 0.08;
@@ -18,6 +15,8 @@ export function roleAt(c: Career, club: Club): Role {
 }
 
 export const salary = (ovr: number) => Math.round(20_000 * Math.pow(1.17, clamp(ovr, 40, 99) - 50));
+
+const MAJOR = ['Champions League', 'Copa Libertadores', 'Mundial', 'Copa América', 'Eurocopa'];
 
 const BASE_MATCHES: Record<Role, number> = { Promesa: 9, Rotación: 22, Titular: 34, Estrella: 40 };
 const GOALS: Record<Position, number> = { GK: 0, DEF: 0.06, MID: 0.17, FWD: 0.28 };
@@ -49,23 +48,13 @@ export function playSeason(c: Career, world: World): Season {
   const complete = table.length >= 8;
   if (complete && leaguePosition === 1) titles.push(league.name);
 
-  // Copa continental: solo los fuertes de primera división llegan y alguno la gana.
-  const cup = league.tier === 1 && UEFA.includes(league.country) ? 'Champions League'
-    : league.tier === 1 && CONMEBOL.includes(league.country) ? 'Copa Libertadores' : null;
-  if (cup && complete && leaguePosition <= 4) {
-    const top = cup === 'Champions League' ? 84 : 76;
-    if (rand(c) < clamp(0.08 + (club.strength + boost - top) * 0.04, 0.02, 0.3)) titles.push(cup);
-  }
+  titles.push(...clubCups(c, world, club, league, leaguePosition, table.length, boost));
+  const nat = nationalYear(c, eff, matches ? goals / matches : 0);
+  titles.push(...nat.titles);
 
-  // Selección: Mundial desde 2030 cada 4; Copa América o Eurocopa desde 2028 cada 4.
-  const called = eff + c.attrs.reputation * 0.1 >= 84;
-  if (called && (c.year - 2030) % 4 === 0 && rand(c) < 0.1) titles.push('Mundial');
-  if (called && (c.year - 2028) % 4 === 0 && rand(c) < 0.2) {
-    titles.push(NATIONS_UEFA.includes(c.player.nation) ? 'Eurocopa' : c.player.nation === 'Mexico' ? 'Copa Oro' : 'Copa América');
-  }
-
-  const elite = league.tier === 1 && (UEFA.slice(0, 5).includes(league.country));
-  if (elite && eff >= 91 && matches >= 30 && titles.length && rand(c) < clamp((eff - 90) * 0.03 + titles.length * 0.03, 0, 0.3)) awards.push('Balón de Oro');
+  const elite = league.tier === 1 && ELITE.includes(league.country);
+  const major = titles.filter((x) => MAJOR.includes(x)).length + (complete && leaguePosition === 1 ? 1 : 0);
+  if (elite && eff >= 91 && matches >= 30 && major && rand(c) < clamp((eff - 90) * 0.03 + major * 0.03, 0, 0.3)) awards.push('Balón de Oro');
   if (elite && goals >= 30 && rand(c) < 0.6) awards.push('Bota de Oro');
   if (c.age <= 21 && eff >= 80 && matches >= 25 && rand(c) < 0.25) awards.push('Mejor jugador joven');
 
@@ -81,13 +70,13 @@ export function playSeason(c: Career, world: World): Season {
   const grown = step > 0 ? Math.round(step * minutes) : step;
   a.ovr = clamp(a.ovr + (grown > 0 ? Math.min(grown, Math.max(0, c.potential - a.ovr)) : grown), 30, 99);
   a.fitness = clamp(a.fitness + (a0 === 'todoterreno' ? 12 : 10) - Math.round(matches / 5) - Math.max(0, c.age - 30) - (injured ? 8 : 0), 0, 100);
-  a.confidence = clamp(Math.round(a.confidence * 0.7 + 18 + (form - 1) * 12 + titles.length * 4), 0, 100);
+  a.confidence = clamp(Math.round(a.confidence * 0.7 + 18 + (form - 1) * 12 + Math.min(3, titles.length) * 4), 0, 100);
   const stage = league.tier === 1 ? (club.strength - 68) * 0.35 : -2;
-  a.reputation = clamp(a.reputation + Math.round(clamp(stage * minutes, -3, 6) + titles.length * 3 + awards.length * 8 - (c.age > 33 ? 3 : 0)), 0, 100);
+  a.reputation = clamp(a.reputation + Math.round(clamp(stage * minutes, -3, 6) + Math.min(3, titles.length) * 3 + awards.length * 8 - (c.age > 33 ? 3 : 0)), 0, 100);
   a.money += salary(a.ovr) + Math.round(a.reputation ** 2 * 120);
 
-  return { year: c.year, age: c.age, clubId: club.id, leagueId, role, matches, goals, assists, cleanSheets,
-    leaguePosition, ovr: a.ovr, titles, awards, move };
+  return { year: c.year, age: c.age, clubId: club.id, leagueId, leagueName: league.name, role, matches, goals, assists, cleanSheets,
+    leaguePosition, ovr: a.ovr, titles, awards, move, caps: nat.caps, natGoals: nat.goals, worldCupGoals: nat.worldCupGoals };
 }
 
 function league_level(world: World, c: Career, leagueId: number): number {

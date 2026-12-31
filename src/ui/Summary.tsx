@@ -1,6 +1,7 @@
 import { count, shareText, summarize } from '../engine/summary';
 import type { Career, World } from '../types';
 import { Button, Crest, money, useToast } from './bits';
+import { Records } from './Records';
 
 export function Summary({ career: c, world, saved, onSave }: { career: Career; world: World; saved: boolean; onSave?: () => void }) {
   const r = summarize(c, world);
@@ -31,6 +32,7 @@ export function Summary({ career: c, world, saved, onSave }: { career: Career; w
       </ul>
       <p className="bg-panel p-3 text-sm"><b>Títulos:</b> {list(r.titles)}<br /><b>Premios:</b> {list(r.awards)}
         {r.best && <><br /><b>Mejor temporada:</b> a los {r.best.age} en {r.club(r.best.clubId)}</>}</p>
+      <Records careers={[c]} world={world} />
       <Button onClick={copy}>Copiar resumen</Button>
       {onSave && <Button kind="ghost" disabled={saved} onClick={onSave}>{saved ? 'Guardada en el Salón' : 'Guardar en el Salón de la Fama'}</Button>}
       {toast}

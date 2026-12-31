@@ -131,6 +131,12 @@ describe('motor de fútbol', () => {
     expect(game.events.filter((e) => !seen.has(e.id)).map((e) => e.id)).toEqual([]);
   }, 120_000);
 
+  it('se ganan las supercopas y el Mundial de Clubes', () => {
+    const won = new Set<string>();
+    for (let seed = 1; seed <= 300; seed++) for (const s of play(seed, smart).c.history) for (const t of s.titles) won.add(t);
+    for (const t of ['Supercopa de España', 'Community Shield', 'Supercopa de Europa', 'Recopa Sudamericana', 'Mundial de Clubes']) expect([...won]).toContain(t);
+  }, 60_000);
+
   it('hay ascensos y descensos', () => {
     const { c } = play(5);
     expect(Object.keys(c.moved).length).toBeGreaterThan(0);
