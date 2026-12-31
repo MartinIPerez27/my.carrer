@@ -73,7 +73,8 @@ export interface Season {
   worldCupGoals?: number;
 }
 
-export type Archetype = 'goleador' | 'creador' | 'todoterreno';
+/** Id de un estilo de engine/styles.ts. */
+export type Archetype = string;
 
 export interface PlayerInput {
   /** Las partidas viejas no lo tienen: eran de fútbol. */
@@ -84,6 +85,8 @@ export interface PlayerInput {
   number: number;
   position: Position;
   archetype: Archetype;
+  /** Lugar exacto en la cancha; las partidas viejas no lo tienen. */
+  spot?: string;
   rhythm: Rhythm;
 }
 

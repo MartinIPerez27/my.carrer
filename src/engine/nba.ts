@@ -2,6 +2,7 @@ import type { Career, Club, Decision, NbaPosition, Option, PlayerInput, Role, Se
 import { clamp, int, rand } from './rng';
 import { leagueNow, offseason, tier } from './franchises';
 import { effective } from './season';
+import { styleOf } from './styles';
 import { clubById } from './world';
 
 export const EAST = 9001;
@@ -72,7 +73,7 @@ export function playSeason(c: Career, base: World): Season {
   const club = clubById(world, c.clubId);
   const role = roleAt(c, club);
   const eff = effective(c);
-  const archetype = c.player.archetype; // goleador = anotador, creador = organizador, todoterreno = defensor
+  const style = styleOf(c.player);
   const [pf, apg36, rpg36, spg36, bpg36] = SHAPE[c.player.position as NbaPosition];
 
   const injured = rand(c) < clamp((85 - c.attrs.fitness) / 130 + (c.age > 31 ? 0.08 : 0.03), 0.03, 0.6);
@@ -80,13 +81,13 @@ export function playSeason(c: Career, base: World): Season {
   const q = clamp((eff - 55) / 25, 0.25, 1.55);
   const noise = () => 0.88 + rand(c) * 0.24;
   const per = MINUTES[role] / 36;
-  const ppg = per * 16 * pf * q * noise() * (archetype === 'goleador' ? 1.15 : 1);
-  const apg = per * apg36 * Math.sqrt(q) * noise() * (archetype === 'creador' ? 1.3 : 1);
-  const rpg = per * rpg36 * Math.sqrt(q) * noise() * (archetype === 'todoterreno' ? 1.15 : 1);
+  const ppg = per * 16 * pf * q * noise() * (style.goals ?? 1);
+  const apg = per * apg36 * Math.sqrt(q) * noise() * (style.assists ?? 1);
+  const rpg = per * rpg36 * Math.sqrt(q) * noise() * (style.rebounds ?? 1);
 
-  const defense = per * Math.sqrt(q) * (archetype === 'todoterreno' ? 1.5 : 1);
-  const spg = defense * spg36 * noise();
-  const bpg = defense * bpg36 * noise();
+  const defense = per * Math.sqrt(q);
+  const spg = defense * spg36 * noise() * (style.steals ?? 1);
+  const bpg = defense * bpg36 * noise() * (style.blocks ?? 1);
 
   const boost = role === 'Estrella' ? clamp((eff - club.strength) / 2.5, 0, 6) : 0;
   const score = (k: Club) => k.strength + (k.id === club.id ? boost : 0) + (rand(c) - 0.5) * 8;
@@ -120,7 +121,7 @@ export function playSeason(c: Career, base: World): Season {
   if (eff >= 88 && matches >= 60 && roll((eff - 87) * 0.12)) awards.push('All-NBA');
   if (eff >= 93 && matches >= 65 && rank <= 4 && roll((eff - 92) * 0.04)) awards.push('MVP');
   if (titles.includes('Anillo') && role === 'Estrella' && roll(0.6)) awards.push('MVP de las Finales');
-  if (archetype === 'todoterreno' && eff >= 86 && matches >= 60 && roll((eff - 85) * 0.04)) awards.push('Defensor del Año');
+  if (style.dpoy && eff >= 86 && matches >= 60 && roll((eff - 85) * 0.04)) awards.push('Defensor del Año');
   if (role === 'Rotación' && ppg >= 13 && roll(0.15)) awards.push('Sexto Hombre del Año');
   if (ppg >= 29 && matches >= 60 && roll(0.6)) awards.push('Máximo anotador');
 
@@ -137,9 +138,9 @@ export function playSeason(c: Career, base: World): Season {
   const step = c.age <= 22 ? int(c, 2, 5) : c.age <= 26 ? int(c, 1, 3) : c.age <= 30 ? int(c, -1, 1) : -int(c, 1, 3);
   const grown = step > 0 ? Math.round(step * clamp((matches * MINUTES[role]) / 1800, 0.4, 1.2)) : step;
   a.ovr = clamp(a.ovr + (grown > 0 ? Math.min(grown, Math.max(0, c.potential - a.ovr)) : grown), 30, 99);
-  a.fitness = clamp(a.fitness + 14 - Math.round((matches * MINUTES[role]) / 190) - Math.max(0, c.age - 30) - (injured ? 8 : 0), 0, 100);
-  a.confidence = clamp(Math.round(a.confidence * 0.7 + 18 + (ppg - 11) * 0.5 + Math.min(2, titles.length) * 5), 0, 100);
-  a.reputation = clamp(a.reputation + Math.round((ppg - 10) * 0.25 + titles.length * 3 + awards.length * 3 - (c.age > 33 ? 3 : 0)), 0, 100);
+  a.fitness = clamp(a.fitness + 14 + (style.fitness ?? 0) - Math.round((matches * MINUTES[role]) / 190) - Math.max(0, c.age - 30) - (injured ? 8 : 0), 0, 100);
+  a.confidence = clamp(Math.round(a.confidence * 0.7 + 18 + (ppg - 11) * 0.5 + Math.min(2, titles.length) * 5 + (style.confidence ?? 0)), 0, 100);
+  a.reputation = clamp(a.reputation + Math.round((ppg - 10) * 0.25 + titles.length * 3 + awards.length * 3 + (style.reputation ?? 0) - (c.age > 33 ? 3 : 0)), 0, 100);
   a.money += (c.contract?.salary ?? 1_200_000) + Math.round(a.reputation ** 2 * 800);
   if (c.contract) c.contract.years--;
 

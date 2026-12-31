@@ -1,5 +1,6 @@
 import type { Career, Club, FootballPosition, Role, Season, World } from '../types';
 import { clubsNow, evolve } from './clubs';
+import { spotOf, styleOf } from './styles';
 import { clamp, int, rand } from './rng';
 import { clubCups, ELITE, nationalYear } from './tournaments';
 import { clubById, leagueOf, playLeagues } from './world';
@@ -37,10 +38,11 @@ export function playSeason(c: Career, base: World): Season {
   const form = clamp(1 + (eff - league_level(world, c, leagueId)) / 30, 0.4, 1.6) * (0.75 + rand(c) * 0.5);
   // La liga floja ayuda, pero la calidad propia manda: si no, cualquiera mete 500 goles.
   const class_ = clamp((eff - 45) / 35, 0.3, 1.4);
-  const a0 = c.player.archetype;
-  const goals = Math.round(matches * GOALS[c.player.position as FootballPosition] * form * class_ * (a0 === 'goleador' ? 1.25 : 1));
-  const assists = Math.round(matches * ASSISTS[c.player.position as FootballPosition] * form * class_ * (a0 === 'creador' ? 1.25 : 1));
-  const cleanSheets = c.player.position === 'GK' ? Math.round(matches * clamp(0.3 * form, 0, 0.6)) : 0;
+  const style = styleOf(c.player);
+  const spot = spotOf(c.player);
+  const goals = Math.round(matches * GOALS[c.player.position as FootballPosition] * form * class_ * (style.goals ?? 1) * (spot?.goals ?? 1));
+  const assists = Math.round(matches * ASSISTS[c.player.position as FootballPosition] * form * class_ * (style.assists ?? 1) * (spot?.assists ?? 1));
+  const cleanSheets = c.player.position === 'GK' ? Math.round(matches * clamp(0.3 * form * (style.cleanSheets ?? 1), 0, 0.65)) : 0;
 
   const boost = role === 'Estrella' ? clamp((eff - club.strength) / 3, 0, 4) : 0;
   const table = playLeagues(c, world, boost).get(leagueId)!;
@@ -72,10 +74,10 @@ export function playSeason(c: Career, base: World): Season {
     : c.age <= 30 ? int(c, -1, 1) : -int(c, 1, 3);
   const grown = step > 0 ? Math.round(step * minutes) : step;
   a.ovr = clamp(a.ovr + (grown > 0 ? Math.min(grown, Math.max(0, c.potential - a.ovr)) : grown), 30, 99);
-  a.fitness = clamp(a.fitness + (a0 === 'todoterreno' ? 12 : 10) - Math.round(matches / 5) - Math.max(0, c.age - 30) - (injured ? 8 : 0), 0, 100);
-  a.confidence = clamp(Math.round(a.confidence * 0.7 + 18 + (form - 1) * 12 + Math.min(3, titles.length) * 4), 0, 100);
+  a.fitness = clamp(a.fitness + 10 + (style.fitness ?? 0) - Math.round(matches / 5) - Math.max(0, c.age - 30) - (injured ? 8 : 0), 0, 100);
+  a.confidence = clamp(Math.round(a.confidence * 0.7 + 18 + (form - 1) * 12 + Math.min(3, titles.length) * 4 + (style.confidence ?? 0)), 0, 100);
   const stage = league.tier === 1 ? (club.strength - 68) * 0.35 : -2;
-  a.reputation = clamp(a.reputation + Math.round(clamp(stage * minutes, -3, 6) + Math.min(3, titles.length) * 3 + awards.length * 8 - (c.age > 33 ? 3 : 0)), 0, 100);
+  a.reputation = clamp(a.reputation + Math.round(clamp(stage * minutes, -3, 6) + Math.min(3, titles.length) * 3 + awards.length * 8 + (style.reputation ?? 0) - (c.age > 33 ? 3 : 0)), 0, 100);
   a.money += salary(a.ovr) + Math.round(a.reputation ** 2 * 120);
 
   const news = evolve(c, base, before);
