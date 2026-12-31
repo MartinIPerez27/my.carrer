@@ -71,7 +71,7 @@ export function App({ games }: { games: Games }) {
         {tab === 'nueva' && (
           <>
             {career && !career.retired && (
-              <p className="m-4 mb-0 bg-amber-300 p-3 text-sm font-semibold text-fondo">Tenés una carrera en curso. Si arrancás otra, se borra.</p>
+              <p className="m-4 mb-0 rounded-2xl bg-amber-300 p-3 text-sm font-semibold text-fondo">Tenés una carrera en curso. Si arrancás otra, se borra.</p>
             )}
             <Create onStart={(p) => {
               keep(newCareer(games[p.sport ?? 'football'], p, crypto.getRandomValues(new Int32Array(1))[0]!));
@@ -95,13 +95,13 @@ export function App({ games }: { games: Games }) {
           </>
         ) : (
           <div className="space-y-2 p-4">
-            <h1 className="font-marcador text-4xl font-black">Salón de la Fama</h1>
+            <h1 className="text-3xl">Salón de la Fama</h1>
             {!hall.length && <p className="text-suave">Todavía no hay nadie. Terminá una carrera y guardala.</p>}
             {hall.map((h, i) => {
               const r = summarize(h, gameOf(h).world);
               return (
-                <button key={i} type="button" onClick={() => setOpen(i)} className="block w-full bg-panel p-3 text-left">
-                  <span className="block font-marcador text-2xl font-extrabold">{h.player.name} {h.player.surname}</span>
+                <button key={i} type="button" onClick={() => setOpen(i)} className="block w-full rounded-2xl bg-panel p-4 text-left">
+                  <span className="block text-xl font-extrabold">{h.player.name} {h.player.surname}</span>
                   <span className="text-sm text-suave">{r.legacy} · nivel {r.peak} · {r.titles.length} títulos</span>
                 </button>
               );
@@ -115,15 +115,15 @@ export function App({ games }: { games: Games }) {
 
         {tab === 'ajustes' && (
           <div className="space-y-3 p-4">
-            <h1 className="font-marcador text-4xl font-black">Ajustes</h1>
-            <label className="flex min-h-12 items-center justify-between bg-panel px-3">
+            <h1 className="text-3xl">Ajustes</h1>
+            <label className="flex min-h-12 items-center justify-between rounded-2xl bg-panel px-4">
               Sonido
-              <input type="checkbox" className="size-6" checked={sound} onChange={(e) => { setSound(e.target.checked); write('sound', e.target.checked); }} />
+              <input type="checkbox" className="size-6 accent-lima" checked={sound} onChange={(e) => { setSound(e.target.checked); write('sound', e.target.checked); }} />
             </label>
             <Button onClick={download}>Exportar respaldo</Button>
             <Button kind="ghost" onClick={() => setConfirm(true)}>Importar respaldo</Button>
             {confirm && (
-              <div className="bg-amber-300 p-3 text-fondo">
+              <div className="rounded-3xl bg-amber-300 p-3 text-fondo">
                 <p className="mb-2 text-sm font-semibold">Importar reemplaza tu partida y el Salón actuales.</p>
                 <Button onClick={() => { setConfirm(false); file.current?.click(); }}>Elegir archivo</Button>
               </div>
@@ -136,7 +136,7 @@ export function App({ games }: { games: Games }) {
       <nav className="fixed inset-x-0 bottom-0 mx-auto grid max-w-md grid-cols-4 border-t border-white/10 bg-fondo pb-[env(safe-area-inset-bottom)]">
         {TABS.map(([id, label, Icon]) => (
           <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); setOpen(null); setConfirm(false); }}
-            className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs ${tab === id ? 'text-(--club)' : 'text-suave'}`}>
+            className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs ${tab === id ? 'text-lima' : 'text-suave'}`}>
             <Icon size={22} aria-hidden />{label}
           </button>
         ))}

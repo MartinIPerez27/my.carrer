@@ -36,4 +36,4 @@ npm run datos                # vuelve a bajar el catálogo y regenera los evento
 python3 tools/escudos.py     # escudos (necesita Pillow)
 ```
 
-La fuente Big Shoulders Display usa licencia OFL (`public/fonts/OFL-BigShoulders.txt`).
+La fuente Outfit usa licencia OFL (`public/fonts/OFL-Outfit.txt`).

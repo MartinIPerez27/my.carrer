@@ -9,16 +9,16 @@ const SPORTS: [Sport, string][] = [['football', 'Fútbol'], ['nba', 'NBA']];
 const RHYTHMS: [Rhythm, string][] = [['intensa', 'Intensa'], ['normal', 'Normal'], ['expres', 'Exprés']];
 const HELP: Record<Rhythm, string> = { intensa: 'Decidís todas las temporadas.', normal: 'Decidís una temporada de cada dos.', expres: 'Decidís una temporada de cada tres.' };
 
-const field = 'mt-1 w-full bg-panel p-3 text-base';
+const field = 'mt-1 w-full rounded-2xl bg-panel p-3 text-base text-claro';
 
 function Chips<T extends string>({ label, list, value, set }: { label: string; list: [T, string][]; value: T; set: (v: T) => void }) {
   return (
     <fieldset>
       <legend className="mb-1 text-sm text-suave">{label}</legend>
-      <div className="flex gap-1">
+      <div className="flex gap-1 rounded-full bg-panel p-1">
         {list.map(([v, text]) => (
           <button key={v} type="button" aria-pressed={v === value} onClick={() => set(v)}
-            className={`min-h-11 flex-1 px-1 font-marcador text-lg font-bold ${v === value ? 'bg-(--club) text-(--sobre-club)' : 'bg-panel'}`}>{text}</button>
+            className={`min-h-11 flex-1 rounded-full px-1 font-semibold ${v === value ? 'bg-lima text-fondo' : ''}`}>{text}</button>
         ))}
       </div>
     </fieldset>
@@ -39,7 +39,7 @@ export function Create({ onStart }: { onStart: (p: PlayerInput) => void }) {
   const setSport = (sport: Sport) => place(sport, SPOTS[sport].find((s) => s.id === (sport === 'nba' ? 'SG' : 'DC'))!);
   return (
     <form className="entra space-y-4 p-4" onSubmit={(e) => e.preventDefault()}>
-      <h1 className="font-marcador text-4xl font-black">Nueva carrera</h1>
+      <h1 className="text-3xl">Nueva carrera</h1>
       <Chips label="Deporte" list={SPORTS} value={p.sport!} set={setSport} />
       <div className="grid grid-cols-2 gap-2">
         <Label text="Nombre"><input className={field} maxLength={20} autoComplete="off" value={p.name} onChange={(e) => set('name', e.target.value)} /></Label>
@@ -54,12 +54,12 @@ export function Create({ onStart }: { onStart: (p: PlayerInput) => void }) {
       <Court sport={p.sport!} spots={SPOTS[p.sport!]} value={p.spot!} set={(spot) => place(p.sport!, spot)} />
       <fieldset>
         <legend className="mb-1 text-sm text-suave">Estilo de juego</legend>
-        <div className="grid grid-cols-2 gap-1">
+        <div className="grid grid-cols-2 gap-2">
           {styles.map((s) => (
             <button key={s.id} type="button" aria-pressed={s.id === p.archetype} onClick={() => set('archetype', s.id)}
-              className={`min-h-14 p-2 text-left ${s.id === p.archetype ? 'bg-(--club) text-(--sobre-club)' : 'bg-panel'}`}>
-              <span className="block font-marcador text-lg font-bold leading-tight">{s.name}</span>
-              <span className="block text-xs opacity-80">{s.desc}</span>
+              className={`min-h-16 rounded-2xl bg-panel px-3 py-2 text-left ${s.id === p.archetype ? 'ring-2 ring-lima ring-inset' : ''}`}>
+              <span className="block font-extrabold leading-tight">{s.name}</span>
+              <span className="block text-xs text-suave">{s.desc}</span>
             </button>
           ))}
         </div>

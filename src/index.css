@@ -1,15 +1,21 @@
 @import "tailwindcss";
-@font-face { font-family: Marcador; src: url("/fonts/BigShouldersDisplay.ttf"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Outfit; src: url("/fonts/outfit-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Outfit; src: url("/fonts/outfit-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Outfit; src: url("/fonts/outfit-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Outfit; src: url("/fonts/outfit-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 @theme {
-  --font-marcador: Marcador, system-ui, sans-serif;
-  --color-fondo: #0b1218;
-  --color-panel: #16232e;
-  --color-suave: #a9bccb;
+  --font-sans: Outfit, system-ui, sans-serif;
+  --color-fondo: #0d1122;
+  --color-panel: #171c33;
+  --color-suave: #9aa3c7;
+  --color-claro: #f2f4ff;
+  --color-lima: #c6ff3d;
 }
-:root { --club: #6cc3ea; --sobre-club: #08202e; }
-body { @apply bg-fondo text-white antialiased; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+body { @apply bg-fondo text-claro antialiased; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-weight: 900; }
+:focus-visible { outline: 3px solid var(--color-lima); outline-offset: 2px; }
+.ficha { background: linear-gradient(120deg, #1b2a8a, #3a1766); }
 button { @apply cursor-pointer select-none; touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--club); outline-offset: 2px; }
 .entra { animation: entra .22s ease-out; }
 @keyframes entra { from { opacity: 0; transform: translateY(10px); } }
 .sube { animation: sube .5s ease-out; }

@@ -15,25 +15,25 @@ export function Summary({ career: c, game, saved, onSave }: { career: Career; ga
   const gk = c.player.position === 'GK';
   return (
     <div className="entra space-y-3 p-3">
-      <header className="border-l-8 border-(--club) bg-white px-3 py-2 text-fondo">
-        <h1 className="font-marcador text-4xl font-black leading-none">{c.player.name} {c.player.surname}</h1>
-        <p className="font-marcador text-2xl font-bold">{r.legacy}</p>
+      <header className="ficha rounded-3xl p-4">
+        <h1 className="text-3xl leading-tight">{c.player.name} {c.player.surname}</h1>
+        <p className="text-xl font-semibold text-lima">{r.legacy}</p>
       </header>
-      <dl className="grid grid-cols-4 bg-panel py-3 text-center">
+      <dl className="grid grid-cols-4 rounded-3xl bg-panel py-3 text-center">
         {[['Nivel máx.', r.peak], ['Partidos', t.matches], gk ? ['Invictas', t.cleanSheets] : [nba ? 'Puntos' : 'Goles', t.goals], ['Plata', money(c.attrs.money, nba ? 'US$' : '€')]].map(([k, v]) => (
-          <div key={k} className="flex flex-col-reverse"><dt className="text-[11px] text-suave">{k}</dt><dd className="font-marcador text-2xl font-extrabold">{v}</dd></div>
+          <div key={k} className="flex flex-col-reverse"><dt className="text-[11px] text-suave">{k}</dt><dd className="text-xl font-extrabold">{v}</dd></div>
         ))}
       </dl>
       <ul className="space-y-1">
         {r.stints.map((s, i) => (
-          <li key={i} className="flex items-center gap-3 bg-panel p-2">
+          <li key={i} className="flex items-center gap-3 rounded-2xl bg-panel p-3">
             <Crest club={world.clubs.find((k) => k.id === s.clubId)} size={36} />
             <span className="flex-1"><b>{r.club(s.clubId)}</b><span className="block text-sm text-suave">De los {s.from} a los {s.to}</span></span>
             <span className="text-right text-sm">{s.matches} PJ<br />{gk ? '' : `${s.goals} ${nba ? 'pts' : 'goles'}`}</span>
           </li>
         ))}
       </ul>
-      <p className="bg-panel p-3 text-sm"><b>Títulos:</b> {list(r.titles)}<br /><b>Premios:</b> {list(r.awards)}
+      <p className="rounded-2xl bg-panel p-4 text-sm"><b>Títulos:</b> {list(r.titles)}<br /><b>Premios:</b> {list(r.awards)}
         {r.best && <><br /><b>Mejor temporada:</b> a los {r.best.age} en {r.club(r.best.clubId)}</>}</p>
       <Records careers={[c]} game={game} />
       <Button onClick={copy}>Copiar resumen</Button>

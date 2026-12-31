@@ -15,13 +15,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
       manifest: {
         name: 'Gambeta', short_name: 'Gambeta', lang: 'es-AR', display: 'standalone', orientation: 'portrait',
-        background_color: '#0b1218', theme_color: '#0b1218',
+        background_color: '#0d1122', theme_color: '#0d1122',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,png,json,ttf}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,png,json,woff2}'] },
     }),
   ],
 });
