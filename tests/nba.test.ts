@@ -53,6 +53,16 @@ describe('motor NBA', () => {
     for (const r of data.records) expect(Number.isFinite(m[r.id]), r.id).toBe(true);
   });
 
+  it('robos, tapones y campaña del equipo tienen sentido', () => {
+    for (const s of careers.flatMap((c) => c.history)) {
+      expect(s.wins! >= 0 && s.wins! <= 82 && s.streak! <= s.wins!).toBe(true);
+      expect(s.steals! / Math.max(1, s.matches)).toBeLessThan(3.67);
+      expect(s.blocks! / Math.max(1, s.matches)).toBeLessThan(5.56);
+    }
+    const all = careers.flatMap((c) => c.history);
+    console.log('máximos', Math.max(...all.map((s) => s.wins!)), Math.max(...all.map((s) => s.streak!)), all.filter((s) => s.wins! > 73).length, all.length);
+  });
+
   it('aparecen los premios y el oro olímpico', () => {
     const all = new Set(careers.flatMap((c) => c.history.flatMap((s) => [...s.titles, ...s.awards])));
     for (const x of ['All-Star', 'MVP', 'Anillo', 'Novato del Año', 'Oro Olímpico', 'MVP de las Finales']) expect([...all]).toContain(x);

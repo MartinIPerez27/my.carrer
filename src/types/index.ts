@@ -54,6 +54,11 @@ export interface Season {
   /** Goles en fútbol; puntos en la NBA. */
   goals: number;
   rebounds?: number;
+  /** NBA: totales del jugador y campaña del equipo. Las partidas viejas no los tienen. */
+  steals?: number;
+  blocks?: number;
+  wins?: number;
+  streak?: number;
   assists: number;
   cleanSheets: number;
   leaguePosition: number;

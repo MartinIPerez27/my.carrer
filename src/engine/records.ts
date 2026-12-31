@@ -44,7 +44,7 @@ function nbaMarks(c: Career, titles: string[], awards: string[]): Record<string,
   const sum = (f: (s: Career['history'][number]) => number) => h.reduce((n, s) => n + f(s), 0);
   const best = (f: (s: Career['history'][number]) => number) => Math.max(0, ...h.map(f));
   // Los promedios solo cuentan con 58 partidos o más, como el mínimo de la liga.
-  const avg = (f: (s: Career['history'][number]) => number) => Math.round(best((s) => (s.matches >= 58 ? f(s) / s.matches : 0)) * 10) / 10;
+  const avg = (f: (s: Career['history'][number]) => number, k = 10) => Math.round(best((s) => (s.matches >= 58 ? f(s) / s.matches : 0)) * k) / k;
   const got = (list: string[], name: string) => list.filter((x) => x === name).length;
   return {
     points: sum((s) => s.goals),
@@ -54,6 +54,10 @@ function nbaMarks(c: Career, titles: string[], awards: string[]): Record<string,
     ppg: avg((s) => s.goals),
     rpg: avg((s) => s.rebounds ?? 0),
     apg: avg((s) => s.assists),
+    spg: avg((s) => s.steals ?? 0, 100),
+    bpg: avg((s) => s.blocks ?? 0, 100),
+    wins: best((s) => s.wins ?? 0),
+    streak: best((s) => s.streak ?? 0),
     seasonPoints: best((s) => s.goals),
     rings: got(titles, 'Anillo'),
     mvp: got(awards, 'MVP'),
@@ -63,4 +67,12 @@ function nbaMarks(c: Career, titles: string[], awards: string[]): Record<string,
     olympicGold: got(titles, 'Oro Olímpico'),
     olympicPoints: sum((s) => s.natGoals ?? 0),
   };
+}
+
+/** Récords que se pueden batir en una sola temporada. */
+const SINGLE_SEASON = ['seasonGoals', 'ppg', 'rpg', 'apg', 'spg', 'bpg', 'seasonPoints', 'wins', 'streak'];
+
+export function broken(c: Career, season: Career['history'][number], world: World, records: RecordDef[]): RecordDef[] {
+  const m = marks({ ...c, history: [season] }, world);
+  return records.filter((r) => SINGLE_SEASON.includes(r.id) && m[r.id]! > r.value);
 }

@@ -1742,6 +1742,38 @@
    "source": "https://www.basketball-reference.com/leaders/ast_per_g_season.html"
   },
   {
+   "id": "spg",
+   "label": "Robos por partido en una temporada",
+   "value": 3.67,
+   "holder": "Alvin Robertson, 1985-86",
+   "asOf": "según DINASTIA-NBA",
+   "source": "https://www.basketball-reference.com/leaders/stl_per_g_season.html"
+  },
+  {
+   "id": "bpg",
+   "label": "Tapones por partido en una temporada",
+   "value": 5.56,
+   "holder": "Mark Eaton, 1984-85",
+   "asOf": "según DINASTIA-NBA",
+   "source": "https://www.basketball-reference.com/leaders/blk_per_g_season.html"
+  },
+  {
+   "id": "wins",
+   "label": "Victorias de tu equipo en una temporada",
+   "value": 73,
+   "holder": "Golden State Warriors, 2015-16",
+   "asOf": "según DINASTIA-NBA",
+   "source": "https://www.basketball-reference.com/leagues/NBA_2016_standings.html"
+  },
+  {
+   "id": "streak",
+   "label": "Victorias seguidas de tu equipo",
+   "value": 33,
+   "holder": "Los Angeles Lakers, 1971-72",
+   "asOf": "según DINASTIA-NBA",
+   "source": "https://www.basketball-reference.com/teams/LAL/1972.html"
+  },
+  {
    "id": "seasonPoints",
    "label": "Puntos en una temporada",
    "value": 4029,

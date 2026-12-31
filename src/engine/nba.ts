@@ -60,9 +60,9 @@ export function roleAt(c: Career, club: Club): Role {
 
 const GAMES: Record<Role, number> = { Promesa: 40, Rotación: 64, Titular: 70, Estrella: 72 };
 const MINUTES: Record<Role, number> = { Promesa: 12, Rotación: 22, Titular: 31, Estrella: 35 };
-// Por 36 minutos para un jugador promedio: [factor de puntos, asistencias, rebotes].
-const SHAPE: Record<NbaPosition, [number, number, number]> = {
-  PG: [0.97, 6.5, 3.8], SG: [1.05, 3.8, 4], SF: [1, 3.2, 5.6], PF: [0.96, 2.6, 8], C: [0.92, 2.2, 10],
+// Por 36 minutos para un jugador promedio: [factor de puntos, asistencias, rebotes, robos, tapones].
+const SHAPE: Record<NbaPosition, [number, number, number, number, number]> = {
+  PG: [0.97, 6.5, 3.8, 1.5, 0.3], SG: [1.05, 3.8, 4, 1.3, 0.4], SF: [1, 3.2, 5.6, 1.2, 0.7], PF: [0.96, 2.6, 8, 0.9, 1.1], C: [0.92, 2.2, 10, 0.8, 1.7],
 };
 
 export function playSeason(c: Career, world: World): Season {
@@ -70,7 +70,7 @@ export function playSeason(c: Career, world: World): Season {
   const role = roleAt(c, club);
   const eff = effective(c);
   const archetype = c.player.archetype; // goleador = anotador, creador = organizador, todoterreno = defensor
-  const [pf, apg36, rpg36] = SHAPE[c.player.position as NbaPosition];
+  const [pf, apg36, rpg36, spg36, bpg36] = SHAPE[c.player.position as NbaPosition];
 
   const injured = rand(c) < clamp((85 - c.attrs.fitness) / 130 + (c.age > 31 ? 0.08 : 0.03), 0.03, 0.6);
   const matches = Math.min(82, Math.round(GAMES[role] * (injured ? 0.3 + rand(c) * 0.45 : 0.9 + rand(c) * 0.2)));
@@ -81,10 +81,20 @@ export function playSeason(c: Career, world: World): Season {
   const apg = per * apg36 * Math.sqrt(q) * noise() * (archetype === 'creador' ? 1.3 : 1);
   const rpg = per * rpg36 * Math.sqrt(q) * noise() * (archetype === 'todoterreno' ? 1.15 : 1);
 
+  const defense = per * Math.sqrt(q) * (archetype === 'todoterreno' ? 1.5 : 1);
+  const spg = defense * spg36 * noise();
+  const bpg = defense * bpg36 * noise();
+
   const boost = role === 'Estrella' ? clamp((eff - club.strength) / 2.5, 0, 6) : 0;
   const score = (k: Club) => k.strength + (k.id === club.id ? boost : 0) + (rand(c) - 0.5) * 8;
   const conf = (id: number) => world.clubs.filter((k) => k.leagueId === id).map((k) => [k, score(k)] as const).sort((a, b) => b[1] - a[1]);
   const mine = conf(club.leagueId);
+  // La campaña sale del mismo puntaje que ordena la tabla; la racha, de repartir esas victorias en 82 partidos.
+  const wins = Math.round(82 / (1 + Math.exp(-(mine.find(([k]) => k.id === club.id)![1] - 79) / 7.5)));
+  let streak = 0;
+  for (let game = 0, left = wins, run = 0; game < 82; game++) {
+    if (rand(c) < left / (82 - game)) { left--; streak = Math.max(streak, ++run); } else run = 0;
+  }
   const rank = mine.findIndex(([k]) => k.id === club.id) + 1;
 
   const titles: string[] = [];
@@ -131,7 +141,8 @@ export function playSeason(c: Career, world: World): Season {
   if (c.contract) c.contract.years--;
 
   return { year: c.year, age: c.age, clubId: club.id, leagueId: club.leagueId, leagueName: world.leagues.find((l) => l.id === club.leagueId)!.name,
-    role, matches, goals: Math.round(ppg * matches), assists: Math.round(apg * matches), rebounds: Math.round(rpg * matches), cleanSheets: 0,
+    role, matches, goals: Math.round(ppg * matches), assists: Math.round(apg * matches), rebounds: Math.round(rpg * matches),
+    steals: Math.round(spg * matches), blocks: Math.round(bpg * matches), wins, streak, cleanSheets: 0,
     leaguePosition: rank, ovr: a.ovr, titles, awards, caps, natGoals };
 }
 

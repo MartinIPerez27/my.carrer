@@ -1,3 +1,4 @@
+import { broken, type RecordDef } from '../engine/records';
 import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../engine/career';
 import { leagueOf } from '../engine/world';
@@ -39,7 +40,8 @@ export function CareerScreen({ game, career: c, onChoose }: { game: Game; career
       {showResult ? (
         <section className="entra mt-3 space-y-3 px-3">
           <h2 className="border-l-8 border-(--club) bg-white px-3 py-2 font-marcador text-3xl font-black leading-none text-fondo">{c.last!.choice}</h2>
-          {played.map((s) => <SeasonLine key={s.year} s={s} gk={c.player.position === 'GK'} name={club(s.clubId)?.name} />)}
+          {played.map((s) => <SeasonLine key={s.year} s={s} gk={c.player.position === 'GK'} name={club(s.clubId)?.name}
+            records={broken(c, s, world, game.records ?? [])} />)}
           <Button onClick={() => setSeen(key)}>Seguir</Button>
         </section>
       ) : (
@@ -85,11 +87,13 @@ function Trajectory({ game, history }: { game: Game; history: Season[] }) {
 
 const per = (total: number, games: number) => (total / Math.max(1, games)).toFixed(1).replace('.', ',');
 
-function SeasonLine({ s, gk, name }: { s: Season; gk: boolean; name: string | undefined }) {
+function SeasonLine({ s, gk, name, records }: { s: Season; gk: boolean; name: string | undefined; records: RecordDef[] }) {
   return (
     <article className="bg-panel p-3">
       <h3 className="font-marcador text-xl font-extrabold">Temporada a los {s.age}: {name}</h3>
       <p className="text-sm">{s.matches} partidos, {s.rebounds !== undefined ? `${per(s.goals, s.matches)} puntos, ${per(s.rebounds, s.matches)} rebotes y ${per(s.assists, s.matches)} asistencias por partido` : gk ? `${s.cleanSheets} vallas invictas` : `${s.goals} goles y ${s.assists} asistencias`}. {s.role}. Puesto {s.leaguePosition} en {s.rebounds !== undefined ? 'la conferencia' : 'la liga'}.</p>
+      {s.wins !== undefined && <p className="text-sm">Vos: {per(s.steals!, s.matches)} robos y {per(s.blocks!, s.matches)} tapones por partido. El equipo: {s.wins}-{82 - s.wins}, con una racha de {s.streak} triunfos.</p>}
+      {records.map((r) => <p key={r.id} className="bg-amber-300 px-2 py-1 text-sm font-semibold text-fondo">¡Récord batido! {r.label}. Era de {r.holder}.</p>)}
       {s.move && <p className="text-sm font-bold text-amber-300">{s.move === 'ascenso' ? 'Ascendiste' : 'Descendiste'}</p>}
       {[...s.titles, ...s.awards].length > 0 && <p className="text-sm font-bold text-emerald-300">Ganaste: {[...s.titles, ...s.awards].join(', ')}</p>}
     </article>
