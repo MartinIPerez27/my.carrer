@@ -4,12 +4,16 @@ import { leagueOf } from '../engine/world';
 import type { Career, Season } from '../types';
 import { AttrBar, Button, Crest, useClubColor } from './bits';
 
-const KIND = { cantera: 'Inferiores', evento: 'Mitad de temporada', invierno: 'Mercado de mitad de año', verano: 'Mercado de pases' };
+const KIND = {
+  football: { cantera: 'Inferiores', evento: 'Mitad de temporada', invierno: 'Mercado de mitad de año', verano: 'Mercado de pases' },
+  nba: { cantera: 'Draft', evento: 'Mitad de temporada', invierno: 'Cierre del mercado', verano: 'Receso' },
+};
 
 export function CareerScreen({ game, career: c, onChoose }: { game: Game; career: Career; onChoose: (i: number) => void }) {
   const { world } = game;
   const club = (id: number) => world.clubs.find((k) => k.id === id);
   const mine = club(c.clubId);
+  const nba = c.player.sport === 'nba';
   useClubColor(c.clubId);
   // Primero se muestra qué pasó; recién después la decisión que sigue.
   const key = `${c.rng}:${c.history.length}:${c.pending?.id}`;
@@ -28,7 +32,7 @@ export function CareerScreen({ game, career: c, onChoose }: { game: Game; career
         <div className="flex min-w-0 flex-1 items-center bg-(--club) px-3 text-(--sobre-club)"><span className="truncate">{c.player.surname.toUpperCase()}</span></div>
         <div className="flex items-center bg-[#1b2a36] px-3">{c.age} años</div>
       </div>
-      <AttrBar attrs={c.attrs} delta={changed ? c.last!.delta : undefined} />
+      <AttrBar attrs={c.attrs} delta={changed ? c.last!.delta : undefined} unit={nba ? 'US$' : '€'} />
       <p className="px-3 py-2 text-sm text-suave">{mine ? `${mine.name}${c.ownerId !== null ? ' (a préstamo)' : ''} · ${league?.name}` : 'Sin club todavía'}</p>
       <Trajectory game={game} history={c.history} />
 
@@ -41,7 +45,7 @@ export function CareerScreen({ game, career: c, onChoose }: { game: Game; career
       ) : (
         <section key={key} className="entra mt-3 px-3 pb-3">
           {changed && <p className="mb-3 bg-panel p-2 text-sm">Elegiste: <b>{c.last!.choice}</b></p>}
-          <p className="text-sm font-semibold text-(--club)">{KIND[d.kind]}</p>
+          <p className="text-sm font-semibold text-(--club)">{KIND[nba ? 'nba' : 'football'][d.kind]}</p>
           <h2 className="border-l-8 border-(--club) bg-white px-3 py-2 font-marcador text-3xl font-black leading-none text-fondo">{d.title}</h2>
           <p className="bg-black/40 p-3 leading-snug">{d.text}</p>
           <div className="mt-2 space-y-2">
@@ -79,11 +83,13 @@ function Trajectory({ game, history }: { game: Game; history: Season[] }) {
   );
 }
 
+const per = (total: number, games: number) => (total / Math.max(1, games)).toFixed(1).replace('.', ',');
+
 function SeasonLine({ s, gk, name }: { s: Season; gk: boolean; name: string | undefined }) {
   return (
     <article className="bg-panel p-3">
       <h3 className="font-marcador text-xl font-extrabold">Temporada a los {s.age}: {name}</h3>
-      <p className="text-sm">{s.matches} partidos, {gk ? `${s.cleanSheets} vallas invictas` : `${s.goals} goles y ${s.assists} asistencias`}. {s.role}. Puesto {s.leaguePosition} en la liga.</p>
+      <p className="text-sm">{s.matches} partidos, {s.rebounds !== undefined ? `${per(s.goals, s.matches)} puntos, ${per(s.rebounds, s.matches)} rebotes y ${per(s.assists, s.matches)} asistencias por partido` : gk ? `${s.cleanSheets} vallas invictas` : `${s.goals} goles y ${s.assists} asistencias`}. {s.role}. Puesto {s.leaguePosition} en {s.rebounds !== undefined ? 'la conferencia' : 'la liga'}.</p>
       {s.move && <p className="text-sm font-bold text-amber-300">{s.move === 'ascenso' ? 'Ascendiste' : 'Descendiste'}</p>}
       {[...s.titles, ...s.awards].length > 0 && <p className="text-sm font-bold text-emerald-300">Ganaste: {[...s.titles, ...s.awards].join(', ')}</p>}
     </article>

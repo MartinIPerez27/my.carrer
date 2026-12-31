@@ -1,6 +1,9 @@
 export type Attr = 'ovr' | 'fitness' | 'confidence' | 'reputation' | 'money';
 export type Attrs = Record<Attr, number>;
-export type Position = 'GK' | 'DEF' | 'MID' | 'FWD';
+export type FootballPosition = 'GK' | 'DEF' | 'MID' | 'FWD';
+export type NbaPosition = 'PG' | 'SG' | 'SF' | 'PF' | 'C';
+export type Position = FootballPosition | NbaPosition;
+export type Sport = 'football' | 'nba';
 export type Role = 'Promesa' | 'Rotación' | 'Titular' | 'Estrella';
 export type Rhythm = 'intensa' | 'normal' | 'expres';
 
@@ -48,7 +51,9 @@ export interface Season {
   leagueName?: string;
   role: Role;
   matches: number;
+  /** Goles en fútbol; puntos en la NBA. */
   goals: number;
+  rebounds?: number;
   assists: number;
   cleanSheets: number;
   leaguePosition: number;
@@ -65,6 +70,8 @@ export interface Season {
 export type Archetype = 'goleador' | 'creador' | 'todoterreno';
 
 export interface PlayerInput {
+  /** Las partidas viejas no lo tienen: eran de fútbol. */
+  sport?: Sport;
   name: string;
   surname: string;
   nation: string;
@@ -79,6 +86,8 @@ export interface Career {
   rng: number;
   player: PlayerInput;
   potential: number;
+  /** Contrato NBA: temporadas que quedan y sueldo anual. */
+  contract?: { years: number; salary: number };
   year: number;
   age: number;
   attrs: Attrs;

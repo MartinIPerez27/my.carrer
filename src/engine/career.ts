@@ -1,14 +1,17 @@
 import type { Career, Club, Decision, Effect, EventDef, Option, PlayerInput, World } from '../types';
 import { clamp, int, rand } from './rng';
+import * as nba from './nba';
+import type { RecordDef } from './records';
 import { playSeason, roleAt, salary } from './season';
 import { clubById, leagueOf } from './world';
 
-export interface Game { world: World; events: EventDef[] }
+export interface Game { world: World; events: EventDef[]; records?: RecordDef[] }
 
 const EVERY = { intensa: 1, normal: 2, expres: 3 } as const;
 const START_YEAR = 2027;
 
 export function newCareer(game: Game, player: PlayerInput, seed: number): Career {
+  if (player.sport === 'nba') return nba.newCareer(player, seed);
   const c: Career = {
     version: 1, rng: seed | 0, player, potential: 0, year: START_YEAR, age: 16,
     attrs: { ovr: 0, fitness: 90, confidence: 55, reputation: 5, money: 0 },
@@ -46,14 +49,20 @@ export function choose(game: Game, prev: Career, index: number): Career {
   c.last = { title: d.title, choice: option.label, delta, seasons: prev.history.length };
   if (c.retired) return c;
 
-  if (d.kind === 'cantera') return openSeason(game, c);
+  if (d.kind === 'cantera') {
+    if (isNba(c)) nba.draft(c, game.world);
+    return openSeason(game, c);
+  }
   if (d.kind === 'evento') {
-    c.pending = winterMarket(game, c);
+    c.pending = isNba(c) ? nba.deadline(c, game.world) : winterMarket(game, c);
     return c.pending ? c : closeSeason(game, c);
   }
   if (d.kind === 'invierno') return closeSeason(game, c);
   return openSeason(game, c);
 }
+
+const isNba = (c: Career) => c.player.sport === 'nba';
+const market = (game: Game, c: Career) => (isNba(c) ? nba.summer(c, game.world) : summerMarket(game, c));
 
 function apply(c: Career, e: Effect): void {
   const a = c.attrs;
@@ -84,8 +93,10 @@ function openSeason(game: Game, c: Career): Career {
     advance(game, c);
     if (mustRetire(c)) c.retired = true;
     else if (c.history.length % EVERY[c.player.rhythm] === 0) {
-      c.pending = summerMarket(game, c);
+      c.pending = market(game, c);
       return c;
+    } else if (isNba(c)) {
+      nba.autoRenew(c);
     } else if (c.ownerId !== null) {
       c.clubId = c.ownerId;
       c.ownerId = null;
@@ -97,17 +108,17 @@ function openSeason(game: Game, c: Career): Career {
 function closeSeason(game: Game, c: Career): Career {
   advance(game, c);
   if (mustRetire(c)) c.retired = true;
-  else c.pending = summerMarket(game, c);
+  else c.pending = market(game, c);
   return c;
 }
 
 function advance(game: Game, c: Career): void {
-  c.history.push(playSeason(c, game.world));
+  c.history.push(isNba(c) ? nba.playSeason(c, game.world) : playSeason(c, game.world));
   c.year++;
   c.age++;
 }
 
-const mustRetire = (c: Career) => c.age >= 41 || (c.age >= 33 && c.attrs.ovr < 58) || (c.age >= 32 && c.attrs.fitness < 15);
+const mustRetire = (c: Career) => c.age >= 41 || (c.age >= 33 && c.attrs.ovr < (isNba(c) ? 66 : 58)) || (c.age >= 32 && c.attrs.fitness < 15);
 
 function eventDecision({ events }: Game, c: Career): Decision | null {
   const role = c.history.at(-1)?.role ?? 'Promesa';

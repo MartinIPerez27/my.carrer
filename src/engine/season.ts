@@ -1,4 +1,4 @@
-import type { Career, Club, Position, Role, Season, World } from '../types';
+import type { Career, Club, FootballPosition, Role, Season, World } from '../types';
 import { clamp, int, rand } from './rng';
 import { clubCups, ELITE, nationalYear } from './tournaments';
 import { clubById, leagueOf, playLeagues } from './world';
@@ -19,8 +19,8 @@ export const salary = (ovr: number) => Math.round(20_000 * Math.pow(1.17, clamp(
 const MAJOR = ['Champions League', 'Copa Libertadores', 'Mundial', 'Copa América', 'Eurocopa'];
 
 const BASE_MATCHES: Record<Role, number> = { Promesa: 9, Rotación: 22, Titular: 34, Estrella: 40 };
-const GOALS: Record<Position, number> = { GK: 0, DEF: 0.06, MID: 0.17, FWD: 0.28 };
-const ASSISTS: Record<Position, number> = { GK: 0, DEF: 0.07, MID: 0.24, FWD: 0.16 };
+const GOALS: Record<FootballPosition, number> = { GK: 0, DEF: 0.06, MID: 0.17, FWD: 0.28 };
+const ASSISTS: Record<FootballPosition, number> = { GK: 0, DEF: 0.07, MID: 0.24, FWD: 0.16 };
 
 export function playSeason(c: Career, world: World): Season {
   const club = clubById(world, c.clubId);
@@ -35,8 +35,8 @@ export function playSeason(c: Career, world: World): Season {
   // La liga floja ayuda, pero la calidad propia manda: si no, cualquiera mete 500 goles.
   const class_ = clamp((eff - 45) / 35, 0.3, 1.4);
   const a0 = c.player.archetype;
-  const goals = Math.round(matches * GOALS[c.player.position] * form * class_ * (a0 === 'goleador' ? 1.25 : 1));
-  const assists = Math.round(matches * ASSISTS[c.player.position] * form * class_ * (a0 === 'creador' ? 1.25 : 1));
+  const goals = Math.round(matches * GOALS[c.player.position as FootballPosition] * form * class_ * (a0 === 'goleador' ? 1.25 : 1));
+  const assists = Math.round(matches * ASSISTS[c.player.position as FootballPosition] * form * class_ * (a0 === 'creador' ? 1.25 : 1));
   const cleanSheets = c.player.position === 'GK' ? Math.round(matches * clamp(0.3 * form, 0, 0.6)) : 0;
 
   const boost = role === 'Estrella' ? clamp((eff - club.strength) / 3, 0, 4) : 0;

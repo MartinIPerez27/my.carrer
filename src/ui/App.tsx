@@ -1,8 +1,8 @@
 import { Play, Settings, Shirt, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { choose, newCareer, type Game } from '../engine/career';
+import { choose, newCareer } from '../engine/career';
 import { summarize } from '../engine/summary';
-import { backup, loadHall, loadSave, loadSound, restore, write } from '../storage';
+import { backup, loadHall, loadSave, loadSound, restore, write, type Games } from '../storage';
 import type { Career } from '../types';
 import { Button, useToast } from './bits';
 import { CareerScreen } from './Career';
@@ -26,14 +26,15 @@ function beep() {
   osc.onended = () => void ctx.close();
 }
 
-export function App({ game }: { game: Game }) {
-  const [career, setCareer] = useState<Career | null>(() => loadSave(game.world));
-  const [hall, setHall] = useState<Career[]>(() => loadHall(game.world));
+export function App({ games }: { games: Games }) {
+  const [career, setCareer] = useState<Career | null>(() => loadSave(games));
+  const [hall, setHall] = useState<Career[]>(() => loadHall(games));
   const [sound, setSound] = useState(loadSound);
   const [tab, setTab] = useState<Tab>(career ? 'carrera' : 'nueva');
   const [open, setOpen] = useState<number | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [toast, say] = useToast();
+  const gameOf = (c: Career) => games[c.player.sport ?? 'football'];
   const file = useRef<HTMLInputElement>(null);
 
   useEffect(() => { window.scrollTo(0, 0); }, [tab, open]);
@@ -51,16 +52,16 @@ export function App({ game }: { game: Game }) {
 
   const download = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([backup(game.world)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([backup(games)], { type: 'application/json' }));
     a.download = 'gambeta-respaldo.json';
     a.click();
     URL.revokeObjectURL(a.href);
   };
   const upload = async (f: File | undefined) => {
     if (!f) return;
-    if (!restore(await f.text(), game.world)) return say('Ese archivo no es un respaldo válido');
-    setCareer(loadSave(game.world));
-    setHall(loadHall(game.world));
+    if (!restore(await f.text(), games)) return say('Ese archivo no es un respaldo válido');
+    setCareer(loadSave(games));
+    setHall(loadHall(games));
     say('Respaldo restaurado');
   };
 
@@ -73,7 +74,7 @@ export function App({ game }: { game: Game }) {
               <p className="m-4 mb-0 bg-amber-300 p-3 text-sm font-semibold text-fondo">Tenés una carrera en curso. Si arrancás otra, se borra.</p>
             )}
             <Create onStart={(p) => {
-              keep(newCareer(game, p, crypto.getRandomValues(new Int32Array(1))[0]!));
+              keep(newCareer(games[p.sport ?? 'football'], p, crypto.getRandomValues(new Int32Array(1))[0]!));
               setTab('carrera');
             }} />
           </>
@@ -82,22 +83,22 @@ export function App({ game }: { game: Game }) {
         {tab === 'carrera' && (!career ? (
           <div className="space-y-3 p-4"><p>No tenés ninguna carrera empezada.</p><Button onClick={() => setTab('nueva')}>Crear jugador</Button></div>
         ) : career.retired ? (
-          <Summary career={career} world={game.world} saved={saved} onSave={toHall} />
+          <Summary career={career} game={gameOf(career)} saved={saved} onSave={toHall} />
         ) : (
-          <CareerScreen game={game} career={career} onChoose={(i) => { if (sound) beep(); keep(choose(game, career, i)); }} />
+          <CareerScreen game={gameOf(career)} career={career} onChoose={(i) => { if (sound) beep(); keep(choose(gameOf(career), career, i)); }} />
         ))}
 
         {tab === 'salon' && (open !== null && hall[open] ? (
           <>
             <div className="p-3 pb-0"><Button kind="ghost" onClick={() => setOpen(null)}>Volver al Salón</Button></div>
-            <Summary career={hall[open]} world={game.world} saved />
+            <Summary career={hall[open]} game={gameOf(hall[open])} saved />
           </>
         ) : (
           <div className="space-y-2 p-4">
             <h1 className="font-marcador text-4xl font-black">Salón de la Fama</h1>
             {!hall.length && <p className="text-suave">Todavía no hay nadie. Terminá una carrera y guardala.</p>}
             {hall.map((h, i) => {
-              const r = summarize(h, game.world);
+              const r = summarize(h, gameOf(h).world);
               return (
                 <button key={i} type="button" onClick={() => setOpen(i)} className="block w-full bg-panel p-3 text-left">
                   <span className="block font-marcador text-2xl font-extrabold">{h.player.name} {h.player.surname}</span>
@@ -105,7 +106,10 @@ export function App({ game }: { game: Game }) {
                 </button>
               );
             })}
-            <Records careers={career ? [career, ...hall] : hall} world={game.world} />
+            {(['football', 'nba'] as const).map((sport) => (
+              <Records key={sport} game={games[sport]} title={sport === 'nba' ? 'Récords NBA' : 'Récords de fútbol'}
+                careers={(career ? [career, ...hall] : hall).filter((c) => (c.player.sport ?? 'football') === sport)} />
+            ))}
           </div>
         ))}
 

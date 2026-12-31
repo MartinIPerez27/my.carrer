@@ -1,4 +1,7 @@
-import type { Career, World } from './types';
+import type { Game } from './engine/career';
+import type { Career, Sport } from './types';
+
+export type Games = Record<Sport, Game>;
 
 const SAVE = 'gambeta.save.v1';
 const HALL = 'gambeta.hall.v1';
@@ -17,8 +20,9 @@ export function write(key: 'save' | 'hall' | 'sound', value: unknown): boolean {
 }
 
 /** El respaldo lo puede haber editado cualquiera: solo se acepta lo que el juego puede dibujar. */
-export function isCareer(x: unknown, world: World): x is Career {
+export function isCareer(x: unknown, games: Games): x is Career {
   const c = x as Career;
+  const world = games[c?.player?.sport === 'nba' ? 'nba' : 'football'].world;
   const club = (id: unknown) => world.clubs.some((k) => k.id === id);
   const nums = (...v: unknown[]) => v.every((n) => Number.isFinite(n));
   return !!c && c.version === 1 && typeof c.player?.surname === 'string' && typeof c.player.name === 'string'
@@ -28,16 +32,16 @@ export function isCareer(x: unknown, world: World): x is Career {
     && (c.retired || Array.isArray(c.pending?.options));
 }
 
-export const loadSave = (world: World) => { const x = read(SAVE); return isCareer(x, world) ? x : null; };
-export const loadHall = (world: World) => { const x = read(HALL); return Array.isArray(x) ? x.filter((c) => isCareer(c, world)) : []; };
+export const loadSave = (games: Games) => { const x = read(SAVE); return isCareer(x, games) ? x : null; };
+export const loadHall = (games: Games) => { const x = read(HALL); return Array.isArray(x) ? x.filter((c) => isCareer(c, games)) : []; };
 export const loadSound = () => read(SOUND) === true;
 
-export const backup = (world: World) => JSON.stringify({ app: 'gambeta', save: loadSave(world), hall: loadHall(world) });
+export const backup = (games: Games) => JSON.stringify({ app: 'gambeta', save: loadSave(games), hall: loadHall(games) });
 
-export function restore(text: string, world: World): boolean {
+export function restore(text: string, games: Games): boolean {
   let data: { app?: string; save?: unknown; hall?: unknown };
   try { data = JSON.parse(text); } catch { return false; }
   if (data?.app !== 'gambeta' || !Array.isArray(data.hall)) return false;
-  if (data.save !== null && !isCareer(data.save, world)) return false;
-  return write('hall', data.hall.filter((c) => isCareer(c, world))) && write('save', data.save);
+  if (data.save !== null && !isCareer(data.save, games)) return false;
+  return write('hall', data.hall.filter((c) => isCareer(c, games))) && write('save', data.save);
 }

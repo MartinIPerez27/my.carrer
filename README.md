@@ -1,6 +1,6 @@
 # Gambeta
 
-Carrera de futbolista por decisiones, de los 16 al retiro. Funciona sin conexión.
+Carrera de futbolista o de jugador de la NBA por decisiones, hasta el retiro. Funciona sin conexión.
 
 ## Correrlo en tu compu
 
@@ -24,6 +24,8 @@ Si el repo cambia de nombre, el workflow ajusta la ruta solo. Para otro hosting,
 ## Datos
 
 Los clubes, jugadores y escudos salen de las páginas de ratings de EA SPORTS FC 27. Las ligas que EA no trae (Brasileirão, Série B, Primera Nacional y Liga de Expansión MX, temporada 2026) usan la lista y los escudos de ESPN, con el nivel de cada club estimado en `tools/extra.py`. Las marcas son de sus dueños; este es un proyecto personal, sin relación con EA ni con los clubes.
+
+Las franquicias, eventos y récords de la NBA están en `tools/nba.py`, y los logos vienen de DINASTIA-NBA. El nivel de cada franquicia es una estimación.
 
 Los récords salen de Wikipedia, verificados el 31/12/2026 (`tools/records.py`, con la fuente de cada uno).
 

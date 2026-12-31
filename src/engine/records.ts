@@ -8,6 +8,7 @@ export interface RecordDef { id: string; label: string; value: number; holder: s
 export function marks(c: Career, world: World): Record<string, number> {
   const r = summarize(c, world);
   const h = c.history;
+  if (c.player.sport === 'nba') return nbaMarks(c, r.titles, r.awards);
   const sum = (f: (s: Career['history'][number]) => number) => h.reduce((n, s) => n + f(s), 0);
   const caps = sum((s) => s.caps ?? 0);
   const natGoals = sum((s) => s.natGoals ?? 0);
@@ -35,5 +36,31 @@ export function marks(c: Career, world: World): Record<string, number> {
     clubGoals: oneClub('goals'),
     clubMatches: oneClub('matches'),
     cleanSheets: c.player.position === 'GK' ? r.totals.cleanSheets : 0,
+  };
+}
+
+function nbaMarks(c: Career, titles: string[], awards: string[]): Record<string, number> {
+  const h = c.history;
+  const sum = (f: (s: Career['history'][number]) => number) => h.reduce((n, s) => n + f(s), 0);
+  const best = (f: (s: Career['history'][number]) => number) => Math.max(0, ...h.map(f));
+  // Los promedios solo cuentan con 58 partidos o más, como el mínimo de la liga.
+  const avg = (f: (s: Career['history'][number]) => number) => Math.round(best((s) => (s.matches >= 58 ? f(s) / s.matches : 0)) * 10) / 10;
+  const got = (list: string[], name: string) => list.filter((x) => x === name).length;
+  return {
+    points: sum((s) => s.goals),
+    rebounds: sum((s) => s.rebounds ?? 0),
+    assists: sum((s) => s.assists),
+    matches: sum((s) => s.matches),
+    ppg: avg((s) => s.goals),
+    rpg: avg((s) => s.rebounds ?? 0),
+    apg: avg((s) => s.assists),
+    seasonPoints: best((s) => s.goals),
+    rings: got(titles, 'Anillo'),
+    mvp: got(awards, 'MVP'),
+    finalsMvp: got(awards, 'MVP de las Finales'),
+    allStar: got(awards, 'All-Star'),
+    dpoy: got(awards, 'Defensor del Año'),
+    olympicGold: got(titles, 'Oro Olímpico'),
+    olympicPoints: sum((s) => s.natGoals ?? 0),
   };
 }

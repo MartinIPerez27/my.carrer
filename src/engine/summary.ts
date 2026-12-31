@@ -16,14 +16,22 @@ export function summarize(c: Career, world: World) {
   const peak = Math.max(0, ...c.history.map((s) => s.ovr));
   const best = [...c.history].sort((a, b) => score(b) - score(a))[0] ?? null;
   const longest = Math.max(0, ...stints.map((s) => s.to - s.from + 1));
-  const legacy = awards.includes('Balón de Oro') || (peak >= 90 && titles.length >= 10) ? 'Leyenda mundial'
+  const rings = titles.filter((t) => t === 'Anillo').length;
+  const nbaLegacy = (awards.includes('MVP') || rings >= 3) && peak >= 90 ? 'Leyenda de la NBA'
+    : longest >= 10 ? 'Ídolo de franquicia'
+    : awards.filter((a) => a === 'All-Star').length >= 4 ? 'Estrella de la liga'
+    : c.potential - peak >= 8 ? 'Promesa truncada'
+    : new Set(stints.map((s) => s.clubId)).size >= 6 ? 'Trotamundos'
+    : rings ? 'Pieza de campeón' : 'Jugador de rol';
+  const football = awards.includes('Balón de Oro') || (peak >= 90 && titles.length >= 10) ? 'Leyenda mundial'
     : longest >= 10 ? 'Ídolo de club'
     : peak >= 84 ? 'Figura internacional'
     : c.potential - peak >= 8 ? 'Promesa truncada'
     : new Set(stints.map((s) => s.clubId)).size >= 7 ? 'Trotamundos'
     : titles.length >= 3 ? 'Ganador silencioso' : 'Jugador de culto';
+  const legacy = c.player.sport === 'nba' ? nbaLegacy : football;
   const club = (id: number) => world.clubs.find((k) => k.id === id)?.name ?? '?';
-  const totals = { matches: sum('matches'), goals: sum('goals'), assists: sum('assists'), cleanSheets: sum('cleanSheets') };
+  const totals = { rebounds: c.history.reduce((n, s) => n + (s.rebounds ?? 0), 0), matches: sum('matches'), goals: sum('goals'), assists: sum('assists'), cleanSheets: sum('cleanSheets') };
   return { stints, titles, awards, peak, best, legacy, totals, club };
 }
 
@@ -35,10 +43,11 @@ export const count = (list: string[]) =>
 export function shareText(c: Career, world: World): string {
   const r = summarize(c, world);
   const list = (l: string[]) => count(l).map(([n, k]) => (k > 1 ? `${n} x${k}` : n)).join(', ') || 'ninguno';
+  const nba = c.player.sport === 'nba';
   return [
     `GAMBETA: ${c.player.name} ${c.player.surname} (${r.legacy})`,
-    `Nivel máximo ${r.peak} · ${r.totals.matches} PJ · ${r.totals.goals} goles · ${r.totals.assists} asistencias`,
-    ...r.stints.map((s) => `  ${s.from}-${s.to} años: ${r.club(s.clubId)} (${s.matches} PJ, ${s.goals} G)`),
+    `Nivel máximo ${r.peak} · ${r.totals.matches} PJ · ${r.totals.goals} ${nba ? `puntos · ${r.totals.rebounds} rebotes` : 'goles'} · ${r.totals.assists} asistencias`,
+    ...r.stints.map((s) => `  ${s.from}-${s.to} años: ${r.club(s.clubId)} (${s.matches} PJ, ${s.goals} ${nba ? 'pts' : 'G'})`),
     `Títulos: ${list(r.titles)}`,
     `Premios: ${list(r.awards)}`,
   ].join('\n');

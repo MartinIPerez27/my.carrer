@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Attrs, Club } from '../types';
 
-export const money = (n: number) => {
+export const money = (n: number, unit = '€') => {
   const a = Math.abs(n), s = n < 0 ? '-' : '';
-  return a >= 1e6 ? `${s}€${(a / 1e6).toFixed(1).replace('.', ',')}M` : `${s}€${Math.round(a / 1000)} mil`;
+  return a >= 1e6 ? `${s}${unit}${(a / 1e6).toFixed(a >= 1e8 ? 0 : 1).replace('.', ',')}M` : `${s}${unit}${Math.round(a / 1000)} mil`;
 };
 
 export function Crest({ club, size = 44 }: { club: Club | undefined; size?: number }) {
@@ -57,17 +57,17 @@ export function useClubColor(clubId: number) {
 
 const LABELS: [keyof Attrs, string][] = [['ovr', 'Nivel'], ['fitness', 'Físico'], ['confidence', 'Confianza'], ['reputation', 'Reputación'], ['money', 'Plata']];
 
-export function AttrBar({ attrs, delta }: { attrs: Attrs; delta?: Attrs }) {
+export function AttrBar({ attrs, delta, unit }: { attrs: Attrs; delta?: Attrs; unit?: string }) {
   return (
     <dl className="grid grid-cols-5 bg-[#131f29] py-2 text-center">
       {LABELS.map(([k, label]) => {
         const d = delta?.[k] ?? 0;
         return (
           <div key={k} className="flex flex-col">
-            <dd className="font-marcador text-2xl font-extrabold leading-none">{k === 'money' ? money(attrs[k]).replace(' mil', 'k') : attrs[k]}</dd>
+            <dd className="font-marcador text-2xl font-extrabold leading-none">{k === 'money' ? money(attrs[k], unit).replace(' mil', 'k') : attrs[k]}</dd>
             <dt className="order-last text-[11px] text-suave">{label}</dt>
             <span key={`${attrs[k]}`} className={`sube h-4 text-xs font-bold ${d > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {d !== 0 && (d > 0 ? '+' : '') + (k === 'money' ? money(d).replace(' mil', 'k') : d)}
+              {d !== 0 && (d > 0 ? '+' : '') + (k === 'money' ? money(d, unit).replace(' mil', 'k') : d)}
             </span>
           </div>
         );
