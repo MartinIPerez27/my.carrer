@@ -1,0 +1,86 @@
+export type Attr = 'ovr' | 'fitness' | 'confidence' | 'reputation' | 'money';
+export type Attrs = Record<Attr, number>;
+export type Position = 'GK' | 'DEF' | 'MID' | 'FWD';
+export type Role = 'Promesa' | 'Rotación' | 'Titular' | 'Estrella';
+export type Rhythm = 'intensa' | 'normal' | 'expres';
+
+export interface League { id: number; name: string; country: string; tier: number }
+export interface Club { id: number; name: string; leagueId: number; strength: number; crest: string }
+export interface World { leagues: League[]; clubs: Club[] }
+
+/** Todo lo que puede provocar una opción. Es dato puro para que la partida se pueda guardar. */
+export interface Effect extends Partial<Attrs> {
+  clubId?: number;
+  loan?: boolean;
+  retire?: boolean;
+  /** Azar: con probabilidad p pasa `good`, si no `bad`. */
+  chance?: { p: number; good: Effect; bad: Effect };
+}
+
+export interface Option { label: string; hint: string; effect: Effect }
+export interface Decision {
+  id: string;
+  kind: 'cantera' | 'evento' | 'invierno' | 'verano';
+  title: string;
+  text: string;
+  options: Option[];
+}
+
+export interface EventDef {
+  id: string;
+  title: string;
+  text: string;
+  minAge?: number;
+  maxAge?: number;
+  roles?: Role[];
+  positions?: Position[];
+  /** Rango [mín, máx] que tiene que cumplir un atributo para que aparezca. */
+  when?: Partial<Record<Attr, [number, number]>>;
+  options: Option[];
+}
+
+export interface Season {
+  year: number;
+  age: number;
+  clubId: number;
+  leagueId: number;
+  role: Role;
+  matches: number;
+  goals: number;
+  assists: number;
+  cleanSheets: number;
+  leaguePosition: number;
+  ovr: number;
+  titles: string[];
+  awards: string[];
+  move?: 'ascenso' | 'descenso';
+}
+
+export interface PlayerInput {
+  name: string;
+  surname: string;
+  nation: string;
+  number: number;
+  position: Position;
+  rhythm: Rhythm;
+}
+
+export interface Career {
+  version: 1;
+  rng: number;
+  player: PlayerInput;
+  potential: number;
+  year: number;
+  age: number;
+  attrs: Attrs;
+  clubId: number;
+  /** Club dueño del pase cuando está a préstamo. */
+  ownerId: number | null;
+  /** Liga actual de cada club que cambió de categoría. */
+  moved: Record<number, number>;
+  /** Último año en que salió cada evento. */
+  seen: Record<string, number>;
+  history: Season[];
+  pending: Decision | null;
+  retired: boolean;
+}

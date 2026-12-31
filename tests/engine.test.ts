@@ -1,0 +1,103 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import football from '../src/data/football.json';
+import { choose, newCareer, type Game } from '../src/engine/career';
+import { rand } from '../src/engine/rng';
+import { buildWorld, type Catalog } from '../src/engine/world';
+import type { Career, EventDef, Option, Position, Rhythm } from '../src/types';
+
+const catalog = JSON.parse(readFileSync('public/data/fc27.json', 'utf8')) as Catalog;
+const game: Game = { world: buildWorld(catalog), events: football.events as unknown as EventDef[] };
+
+type Strategy = (c: Career, dice: { rng: number }) => number;
+const random: Strategy = (c, d) => Math.floor(rand(d) * c.pending!.options.length);
+
+function play(seed: number, strategy = random, rhythm: Rhythm = 'intensa', position: Position = 'FWD') {
+  const dice = { rng: seed * 7919 };
+  let c = newCareer(game, { name: 'Test', surname: 'Uno', nation: 'Argentina', number: 10, position, rhythm }, seed);
+  let steps = 0;
+  while (!c.retired) {
+    if (!c.pending) throw new Error('Carrera trabada sin decisión');
+    if (++steps > 100) throw new Error('Bucle infinito');
+    c = choose(game, c, strategy(c, dice));
+  }
+  return { c, steps };
+}
+
+/** Elige lo que más suma a la vista, sin conocer el azar. */
+const value = (o: Option) => {
+  const e = o.effect;
+  const x = e.chance ? e.chance.good : e;
+  const y = e.chance ? e.chance.bad : e;
+  const p = e.chance?.p ?? 1;
+  const v = (f: typeof x) => (f.ovr ?? 0) * 9 + (f.fitness ?? 0) * 0.5 + (f.confidence ?? 0) * 0.6 + (f.reputation ?? 0) * 0.4;
+  return p * v(x) + (1 - p) * v(y) + (e.retire ? -100 : 0);
+};
+/** En el mercado va al club más fuerte donde tenga minutos. */
+const market = (o: Option) => {
+  const k = game.world.clubs.find((x) => x.id === o.effect.clubId);
+  if (!k) return 0;
+  return k.strength - (o.hint.includes('Promesa') ? 20 : o.hint.includes('Rotación') ? 14 : 0);
+};
+const smart: Strategy = (c) => {
+  const v = c.pending!.options.map(c.pending!.kind === 'evento' ? value : market);
+  return v.indexOf(Math.max(...v));
+};
+
+describe('motor de fútbol', () => {
+  it('200 carreras terminan sin NaN ni valores fuera de rango', () => {
+    const positions: Position[] = ['GK', 'DEF', 'MID', 'FWD'];
+    const rhythms: Rhythm[] = ['intensa', 'normal', 'expres'];
+    for (let seed = 1; seed <= 200; seed++) {
+      const { c } = play(seed, random, rhythms[seed % 3], positions[seed % 4]);
+      for (const k of ['ovr', 'fitness', 'confidence', 'reputation'] as const) {
+        expect(c.attrs[k]).toBeGreaterThanOrEqual(0);
+        expect(c.attrs[k]).toBeLessThanOrEqual(100);
+      }
+      expect(Number.isFinite(c.attrs.money)).toBe(true);
+      expect(c.age).toBeLessThanOrEqual(41);
+      for (const s of c.history) {
+        for (const n of [s.matches, s.goals, s.assists, s.cleanSheets, s.leaguePosition, s.ovr]) {
+          expect(Number.isFinite(n) && n >= 0).toBe(true);
+        }
+        expect(s.matches).toBeLessThanOrEqual(60);
+      }
+    }
+  }, 120_000);
+
+  it('la misma semilla y las mismas decisiones dan la misma carrera', () => {
+    expect(play(42).c).toEqual(play(42).c);
+  });
+
+  it('cada ritmo pide menos decisiones que el anterior', () => {
+    const avg = (r: Rhythm) => Array.from({ length: 30 }, (_, i) => play(i + 1, random, r).steps).reduce((a, b) => a + b) / 30;
+    expect(avg('intensa')).toBeGreaterThan(avg('normal'));
+    expect(avg('normal')).toBeGreaterThan(avg('expres'));
+  }, 60_000);
+
+  it('los premios son raros y decidir bien rinde más que al azar', () => {
+    const stats = (s: Strategy) => {
+      let ballon = 0, titles = 0, peak = 0, goals = 0, seasons = 0;
+      const N = 200;
+      for (let i = 1; i <= N; i++) {
+        const { c } = play(i, s);
+        if (c.history.some((x) => x.awards.includes('Balón de Oro'))) ballon++;
+        titles += c.history.reduce((n, x) => n + x.titles.length, 0);
+        peak += Math.max(...c.history.map((x) => x.ovr));
+        goals += c.history.reduce((n, x) => n + x.goals, 0);
+        seasons += c.history.length;
+      }
+      return { ballon: ballon / N, titles: titles / N, peak: peak / N, goals: goals / N, seasons: seasons / N };
+    };
+    const a = stats(random), b = stats(smart);
+    console.table({ azar: a, decidiendo: b });
+    expect(a.ballon).toBeLessThan(0.08);
+    expect(b.ballon).toBeLessThan(0.25);
+    expect(b.peak).toBeGreaterThan(a.peak + 1);
+  }, 120_000);
+
+  it('hay ascensos y descensos', () => {
+    const { c } = play(5);
+    expect(Object.keys(c.moved).length).toBeGreaterThan(0);
+  });
+});

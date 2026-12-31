@@ -1,0 +1,901 @@
+{
+ "events": [
+  {
+   "id": "doble-turno",
+   "title": "Doble turno",
+   "text": "El preparador te propone entrenar a la mañana y a la tarde todo el mes.",
+   "options": [
+    {
+     "label": "Meter los dos turnos",
+     "hint": "Sube el nivel. Riesgo alto de lesión",
+     "effect": {
+      "chance": {
+       "p": 0.6,
+       "good": {
+        "ovr": 3,
+        "fitness": -6
+       },
+       "bad": {
+        "ovr": 1,
+        "fitness": -18,
+        "confidence": -5
+       }
+      }
+     }
+    },
+    {
+     "label": "Seguir como siempre",
+     "hint": "Sin sorpresas",
+     "effect": {
+      "fitness": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "gimnasio",
+   "title": "Pretemporada de gimnasio",
+   "text": "Podés ganar potencia o cuidar las rodillas.",
+   "options": [
+    {
+     "label": "Ganar potencia",
+     "hint": "Sube el nivel, castiga el físico",
+     "effect": {
+      "ovr": 2,
+      "fitness": -8
+     }
+    },
+    {
+     "label": "Prevención",
+     "hint": "Menos lesiones",
+     "effect": {
+      "fitness": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "preparador",
+   "title": "Preparador privado",
+   "text": "Un preparador que trabaja con figuras te ofrece un plan a medida. No es barato.",
+   "when": {
+    "money": [
+     150000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Contratarlo (€150 mil)",
+     "hint": "Cuida el físico y suma nivel",
+     "effect": {
+      "ovr": 2,
+      "fitness": 12,
+      "money": -150000
+     }
+    },
+    {
+     "label": "Ahorrarte la plata",
+     "hint": "Todo sigue igual",
+     "effect": {}
+    }
+   ]
+  },
+  {
+   "id": "molestia",
+   "title": "Molestia en el posterior",
+   "text": "Sentís un tirón dos días antes de un partido clave.",
+   "options": [
+    {
+     "label": "Jugar igual",
+     "hint": "Podés ser héroe o romperte",
+     "effect": {
+      "chance": {
+       "p": 0.55,
+       "good": {
+        "fitness": -4,
+        "confidence": 10,
+        "reputation": 6
+       },
+       "bad": {
+        "fitness": -22,
+        "confidence": -8
+       }
+      }
+     }
+    },
+    {
+     "label": "Avisar al médico",
+     "hint": "Te perdés el partido, cuidás el cuerpo",
+     "effect": {
+      "fitness": 4,
+      "confidence": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "kinesio",
+   "title": "Sesiones extra",
+   "text": "El kinesiólogo te ofrece trabajar los lunes libres.",
+   "minAge": 24,
+   "options": [
+    {
+     "label": "Ir todos los lunes",
+     "hint": "Mejora el físico, menos vida social",
+     "effect": {
+      "fitness": 10,
+      "confidence": -3
+     }
+    },
+    {
+     "label": "Descansar la cabeza",
+     "hint": "Mejora el ánimo",
+     "effect": {
+      "fitness": -3,
+      "confidence": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "pelota-parada",
+   "title": "Pelota parada",
+   "text": "Te ofrecen quedarte a patear después de cada práctica.",
+   "options": [
+    {
+     "label": "Quedarte",
+     "hint": "Sube el nivel, algo de desgaste",
+     "effect": {
+      "ovr": 1,
+      "fitness": -4,
+      "reputation": 2
+     }
+    },
+    {
+     "label": "Irte a horario",
+     "hint": "Llegás fresco",
+     "effect": {
+      "fitness": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "noche",
+   "title": "Cumpleaños de un compañero",
+   "text": "Es jueves, el domingo hay partido y van todos.",
+   "minAge": 18,
+   "options": [
+    {
+     "label": "Ir hasta tarde",
+     "hint": "Vestuario contento. Riesgo de escándalo",
+     "effect": {
+      "chance": {
+       "p": 0.65,
+       "good": {
+        "fitness": -4,
+        "confidence": 8
+       },
+       "bad": {
+        "fitness": -6,
+        "confidence": -6,
+        "reputation": -10
+       }
+      }
+     }
+    },
+    {
+     "label": "Pasar un rato",
+     "hint": "Término medio",
+     "effect": {
+      "confidence": 2
+     }
+    },
+    {
+     "label": "Quedarte en casa",
+     "hint": "Cuidás el físico",
+     "effect": {
+      "fitness": 5,
+      "confidence": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "banco",
+   "title": "Al banco",
+   "text": "El DT te saca del equipo y no te da explicaciones.",
+   "options": [
+    {
+     "label": "Pedir una charla",
+     "hint": "Puede salir bien o empeorar",
+     "effect": {
+      "chance": {
+       "p": 0.65,
+       "good": {
+        "confidence": 10
+       },
+       "bad": {
+        "confidence": -10
+       }
+      }
+     }
+    },
+    {
+     "label": "Romperla entrenando",
+     "hint": "Sube el nivel, desgasta",
+     "effect": {
+      "ovr": 1,
+      "fitness": -6,
+      "confidence": -3
+     }
+    },
+    {
+     "label": "Filtrar tu bronca",
+     "hint": "Ruido en la prensa",
+     "effect": {
+      "confidence": -6,
+      "reputation": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "pelea-dt",
+   "title": "Cruce con el DT",
+   "text": "Te reta delante del plantel por una marca perdida.",
+   "options": [
+    {
+     "label": "Contestarle",
+     "hint": "El grupo mira. Riesgo alto",
+     "effect": {
+      "chance": {
+       "p": 0.35,
+       "good": {
+        "confidence": 10,
+        "reputation": 4
+       },
+       "bad": {
+        "confidence": -14,
+        "reputation": -3
+       }
+      }
+     }
+    },
+    {
+     "label": "Bancar y hablar después",
+     "hint": "Mejora tu vínculo con el DT",
+     "effect": {
+      "confidence": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "dt-nuevo",
+   "title": "Cambio de técnico",
+   "text": "Llega un DT que quiere juveniles intensos y veteranos ordenados.",
+   "options": [
+    {
+     "label": "Adaptarte a lo que pida",
+     "hint": "Perdés algo de tu juego, ganás minutos",
+     "effect": {
+      "fitness": -4,
+      "confidence": 7
+     }
+    },
+    {
+     "label": "Jugar a tu manera",
+     "hint": "Todo o nada",
+     "effect": {
+      "chance": {
+       "p": 0.45,
+       "good": {
+        "ovr": 2,
+        "confidence": 6
+       },
+       "bad": {
+        "confidence": -10
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "posicion",
+   "title": "Cambio de puesto",
+   "text": "El DT te quiere en otra posición para cubrir una baja.",
+   "options": [
+    {
+     "label": "Aceptar",
+     "hint": "Ganás minutos, cuesta adaptarte",
+     "effect": {
+      "chance": {
+       "p": 0.6,
+       "good": {
+        "ovr": 2,
+        "confidence": 5
+       },
+       "bad": {
+        "ovr": -1,
+        "confidence": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "Negarte",
+     "hint": "Menos minutos",
+     "effect": {
+      "confidence": -7
+     }
+    }
+   ]
+  },
+  {
+   "id": "capitan",
+   "title": "La cinta",
+   "text": "El capitán se fue y el DT te mira a vos.",
+   "minAge": 24,
+   "roles": [
+    "Titular",
+    "Estrella"
+   ],
+   "options": [
+    {
+     "label": "Agarrar la cinta",
+     "hint": "Sube reputación, más presión",
+     "effect": {
+      "chance": {
+       "p": 0.7,
+       "good": {
+        "confidence": 8,
+        "reputation": 8
+       },
+       "bad": {
+        "confidence": -10,
+        "reputation": 3
+       }
+      }
+     }
+    },
+    {
+     "label": "Que la lleve otro",
+     "hint": "Menos presión",
+     "effect": {
+      "confidence": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "juvenil",
+   "title": "El pibe nuevo",
+   "text": "Sube un juvenil que juega en tu puesto y te pide consejos.",
+   "minAge": 28,
+   "options": [
+    {
+     "label": "Apadrinarlo",
+     "hint": "El vestuario lo valora",
+     "effect": {
+      "confidence": 5,
+      "reputation": 4
+     }
+    },
+    {
+     "label": "Competirle en serio",
+     "hint": "Te exige más",
+     "effect": {
+      "ovr": 1,
+      "fitness": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "premios-plantel",
+   "title": "Premios atrasados",
+   "text": "El club debe plata y el plantel quiere frenar una práctica.",
+   "minAge": 23,
+   "options": [
+    {
+     "label": "Ponerte al frente",
+     "hint": "Los compañeros te siguen, la dirigencia no olvida",
+     "effect": {
+      "confidence": 6,
+      "reputation": 4,
+      "money": -20000
+     }
+    },
+    {
+     "label": "Quedarte al margen",
+     "hint": "Nadie se enoja mucho",
+     "effect": {
+      "confidence": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "clasico",
+   "title": "Semana de clásico",
+   "text": "Un periodista te pregunta por el rival de toda la vida.",
+   "options": [
+    {
+     "label": "Calentarlo",
+     "hint": "La hinchada delira si ganás",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": 10,
+        "reputation": 10
+       },
+       "bad": {
+        "confidence": -10,
+        "reputation": -6
+       }
+      }
+     }
+    },
+    {
+     "label": "Respuesta de manual",
+     "hint": "Sin riesgo",
+     "effect": {
+      "confidence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "murmullo",
+   "title": "Silbidos",
+   "text": "Venís flojo y la tribuna se impacienta.",
+   "when": {
+    "confidence": [
+     0,
+     55
+    ]
+   },
+   "options": [
+    {
+     "label": "Pedir la pelota igual",
+     "hint": "Puede dar vuelta la historia",
+     "effect": {
+      "chance": {
+       "p": 0.55,
+       "good": {
+        "confidence": 12,
+        "reputation": 4
+       },
+       "bad": {
+        "confidence": -12
+       }
+      }
+     }
+    },
+    {
+     "label": "Jugar simple",
+     "hint": "Perfil bajo",
+     "effect": {
+      "confidence": 2,
+      "reputation": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "redes",
+   "title": "Un posteo viejo",
+   "text": "Reflotan algo que escribiste a los 15.",
+   "minAge": 19,
+   "options": [
+    {
+     "label": "Pedir disculpas",
+     "hint": "Se apaga rápido",
+     "effect": {
+      "reputation": -2
+     }
+    },
+    {
+     "label": "Ignorarlo",
+     "hint": "Puede crecer o morir",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {},
+       "bad": {
+        "confidence": -4,
+        "reputation": -9
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "entrevista",
+   "title": "Nota de tapa",
+   "text": "Una revista grande quiere una entrevista a fondo.",
+   "when": {
+    "reputation": [
+     30,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "Contar todo",
+     "hint": "Sube reputación, riesgo de quemarte",
+     "effect": {
+      "chance": {
+       "p": 0.7,
+       "good": {
+        "reputation": 8
+       },
+       "bad": {
+        "confidence": -6,
+        "reputation": -4
+       }
+      }
+     }
+    },
+    {
+     "label": "No dar notas",
+     "hint": "Te concentrás",
+     "effect": {
+      "confidence": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "hincha",
+   "title": "Visita al hospital",
+   "text": "La hinchada organiza una visita el día libre.",
+   "options": [
+    {
+     "label": "Ir",
+     "hint": "Aumenta reputación",
+     "effect": {
+      "fitness": -2,
+      "reputation": 6
+     }
+    },
+    {
+     "label": "Mandar camisetas",
+     "hint": "Cumplís",
+     "effect": {
+      "reputation": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "botines",
+   "title": "Contrato de botines",
+   "text": "Dos marcas te quieren vestir.",
+   "when": {
+    "reputation": [
+     20,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "La grande, con viajes",
+     "hint": "Plata y reputación, menos descanso",
+     "effect": {
+      "fitness": -5,
+      "reputation": 6,
+      "money": 250000
+     }
+    },
+    {
+     "label": "La chica, sin obligaciones",
+     "hint": "Plata tranquila",
+     "effect": {
+      "money": 80000
+     }
+    }
+   ]
+  },
+  {
+   "id": "apuestas",
+   "title": "Sponsor de apuestas",
+   "text": "Te pagan muy bien por ser la cara de una casa de apuestas.",
+   "minAge": 18,
+   "when": {
+    "reputation": [
+     35,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "Firmar",
+     "hint": "Mucha plata, parte de la gente no lo perdona",
+     "effect": {
+      "reputation": -7,
+      "money": 500000
+     }
+    },
+    {
+     "label": "Decir que no",
+     "hint": "Te respetan",
+     "effect": {
+      "reputation": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "representante",
+   "title": "Cambio de representante",
+   "text": "Un agente pesado promete llevarte a Europa.",
+   "maxAge": 24,
+   "options": [
+    {
+     "label": "Firmar con él",
+     "hint": "Más vidriera, se queda una tajada",
+     "effect": {
+      "reputation": 8,
+      "money": -50000
+     }
+    },
+    {
+     "label": "Seguir con tu viejo",
+     "hint": "Tranquilidad",
+     "effect": {
+      "confidence": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "inversion",
+   "title": "Negocio de un amigo",
+   "text": "Te ofrece entrar en un local gastronómico.",
+   "minAge": 22,
+   "when": {
+    "money": [
+     200000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Invertir €200 mil",
+     "hint": "Puede rendir o perderse todo",
+     "effect": {
+      "chance": {
+       "p": 0.4,
+       "good": {
+        "money": 500000
+       },
+       "bad": {
+        "confidence": -4,
+        "money": -200000
+       }
+      }
+     }
+    },
+    {
+     "label": "Pasar",
+     "hint": "La plata queda quieta",
+     "effect": {}
+    }
+   ]
+  },
+  {
+   "id": "familia",
+   "title": "La casa de tus viejos",
+   "text": "Con lo que ganaste podés comprarles la casa.",
+   "minAge": 20,
+   "when": {
+    "money": [
+     300000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Comprarla (€300 mil)",
+     "hint": "La cabeza en paz",
+     "effect": {
+      "confidence": 14,
+      "money": -300000
+     }
+    },
+    {
+     "label": "Más adelante",
+     "hint": "Guardás la plata",
+     "effect": {
+      "confidence": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sub20",
+   "title": "Llamado juvenil",
+   "text": "Te citan al Sub-20 en plena pelea del campeonato.",
+   "maxAge": 19,
+   "options": [
+    {
+     "label": "Ir",
+     "hint": "Vidriera internacional, desgaste",
+     "effect": {
+      "ovr": 1,
+      "fitness": -8,
+      "reputation": 8
+     }
+    },
+    {
+     "label": "Quedarte en el club",
+     "hint": "El DT lo agradece",
+     "effect": {
+      "confidence": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "amistoso",
+   "title": "Gira con la Selección",
+   "text": "Amistosos al otro lado del mundo en la semana libre.",
+   "when": {
+    "ovr": [
+     78,
+     99
+    ]
+   },
+   "options": [
+    {
+     "label": "Viajar",
+     "hint": "Reputación, cuesta al físico",
+     "effect": {
+      "fitness": -9,
+      "confidence": 5,
+      "reputation": 6
+     }
+    },
+    {
+     "label": "Bajarte por precaución",
+     "hint": "No cae bien",
+     "effect": {
+      "fitness": 6,
+      "reputation": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ultimo-tramo",
+   "title": "Las rodillas",
+   "text": "Te cuesta recuperar entre partido y partido.",
+   "minAge": 31,
+   "options": [
+    {
+     "label": "Infiltrarte",
+     "hint": "Seguís jugando. Riesgo alto",
+     "effect": {
+      "chance": {
+       "p": 0.45,
+       "good": {
+        "fitness": -6,
+        "confidence": 8
+       },
+       "bad": {
+        "ovr": -2,
+        "fitness": -25
+       }
+      }
+     }
+    },
+    {
+     "label": "Jugar uno de cada dos",
+     "hint": "Alargás la carrera",
+     "effect": {
+      "fitness": 10,
+      "confidence": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "curso",
+   "title": "Curso de técnico",
+   "text": "Te anotás o no en el curso para dirigir.",
+   "minAge": 32,
+   "options": [
+    {
+     "label": "Anotarte",
+     "hint": "Leés mejor el juego",
+     "effect": {
+      "ovr": 1,
+      "fitness": -2,
+      "confidence": 3
+     }
+    },
+    {
+     "label": "Todavía soy jugador",
+     "hint": "Foco en la cancha",
+     "effect": {
+      "confidence": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "figura-mundial",
+   "title": "Comparaciones",
+   "text": "La prensa dice que sos el nuevo crack mundial.",
+   "maxAge": 23,
+   "when": {
+    "ovr": [
+     75,
+     99
+    ]
+   },
+   "options": [
+    {
+     "label": "Creértela",
+     "hint": "Puede potenciarte o marearte",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": 12,
+        "reputation": 6
+       },
+       "bad": {
+        "ovr": -1,
+        "confidence": -8
+       }
+      }
+     }
+    },
+    {
+     "label": "Bajarle el precio",
+     "hint": "Pies en la tierra",
+     "effect": {
+      "confidence": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "escuelita",
+   "title": "Tu escuelita",
+   "text": "El club de tu barrio se cae a pedazos.",
+   "minAge": 23,
+   "when": {
+    "money": [
+     100000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Ponerle plata (€100 mil)",
+     "hint": "El barrio no lo olvida",
+     "effect": {
+      "confidence": 6,
+      "reputation": 9,
+      "money": -100000
+     }
+    },
+    {
+     "label": "Donar pelotas",
+     "hint": "Gesto chico",
+     "effect": {
+      "reputation": 2
+     }
+    }
+   ]
+  }
+ ]
+}
