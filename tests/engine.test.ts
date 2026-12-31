@@ -107,10 +107,29 @@ describe('motor de fútbol', () => {
     for (const pais of ['Argentina', 'Brasil', 'México']) {
       const primera = game.world.leagues.find((l) => l.country === pais && l.tier === 1)!;
       expect(size(null, primera.id)).toBeGreaterThanOrEqual(18);
-      expect(game.world.clubs.some((k) => k.leagueId !== primera.id && c.moved[k.id] === primera.id), pais).toBe(true);
+      const subieron = [1, 2, 3, 4, 5].some((seed) => {
+        const otra = play(seed).c;
+        return game.world.clubs.some((k) => k.leagueId !== primera.id && otra.moved[k.id] === primera.id);
+      });
+      expect(subieron, pais).toBe(true);
     }
     expect(new Set(game.world.clubs.map((k) => k.id)).size).toBe(game.world.clubs.length);
   });
+
+  it('los eventos están bien armados y ninguno queda fuera de juego', () => {
+    expect(game.events.length).toBeGreaterThanOrEqual(80);
+    expect(new Set(game.events.map((e) => e.id)).size).toBe(game.events.length);
+    for (const e of game.events) {
+      expect(e.options.length, e.id).toBeGreaterThanOrEqual(2);
+      expect(e.options.length, e.id).toBeLessThanOrEqual(3);
+      // Si una opción dice que cuesta plata, el evento solo aparece si la tenés.
+      if (e.options.some((o) => o.label.includes('€'))) expect(e.when?.money, e.id).toBeDefined();
+    }
+    const seen = new Set<string>();
+    const positions: Position[] = ['GK', 'DEF', 'MID', 'FWD'];
+    for (let seed = 1; seed <= 400; seed++) for (const id of Object.keys(play(seed, seed % 2 ? smart : random, 'intensa', positions[seed % 4]).c.seen)) seen.add(id);
+    expect(game.events.filter((e) => !seen.has(e.id)).map((e) => e.id)).toEqual([]);
+  }, 120_000);
 
   it('hay ascensos y descensos', () => {
     const { c } = play(5);

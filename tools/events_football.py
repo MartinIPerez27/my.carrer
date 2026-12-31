@@ -110,6 +110,174 @@ ev("escuelita", "Tu escuelita", "El club de tu barrio se cae a pedazos.",
    ("Ponerle plata (€100 mil)", "El barrio no lo olvida", fx(r=9, c=6, m=-100000)),
    ("Donar pelotas", "Gesto chico", fx(r=2)), minAge=23, when={"money": [100000, 10**10]})
 
+# Arqueros
+ev("penales-estudio", "Los penales", "Se viene una definición y el video analista te ofrece horas extra.",
+   ("Estudiar a cada pateador", "Puede hacerte héroe", risk(0.6, fx(c=10, r=7, f=-3), fx(c=-4, f=-3))),
+   ("Confiar en el instinto", "Llegás liviano", risk(0.35, fx(c=8, r=5), fx(c=-3))), positions=["GK"])
+ev("error-arquero", "El blooper", "Se te escurrió la pelota y el video está en todos lados.",
+   ("Dar la cara", "La gente lo valora", fx(c=-3, r=3)),
+   ("Borrar las redes", "Protegés la cabeza", fx(c=4, r=-3)), positions=["GK"])
+ev("juego-pies", "Jugar con los pies", "El DT quiere que salgas jugando desde abajo.",
+   ("Animarte", "Sube tu nivel. Un error se paga caro", risk(0.65, fx(o=2, r=3), fx(c=-12, r=-4))),
+   ("Reventarla", "Sin riesgos, el DT tuerce la cara", fx(c=-4)), positions=["GK"])
+# Defensores
+ev("ultimo-hombre", "Último hombre", "El delantero se va solo y vos sos el único que queda.",
+   ("Bajarlo", "Salvás el gol, te expulsan", fx(c=3, r=-2)),
+   ("Arriesgar el cruce", "Gloria o gol", risk(0.5, fx(c=12, r=6), fx(c=-10))), positions=["DEF"])
+ev("marca-figura", "Marca personal", "Te toca seguir al mejor del rival a todos lados.",
+   ("Ir al choque", "Intimidás. Riesgo de lesión y amarillas", risk(0.55, fx(r=7, c=8, f=-4), fx(f=-14, c=-6))),
+   ("Marcar en zona", "Prolijo y sin brillo", fx(c=2)), positions=["DEF"])
+ev("linea-tres", "Línea de tres", "El DT cambia el sistema y te pide jugar de carrilero.",
+   ("Aceptar el recorrido", "Sumás juego, gastás piernas", fx(o=2, f=-9)),
+   ("Pedir quedarte de central", "Cómodo, con menos crédito", fx(f=4, c=-5)), positions=["DEF"])
+# Volantes
+ev("enganche", "La diez", "El enganche titular está lesionado y el DT duda.",
+   ("Pedir la camiseta", "Todas las miradas en vos", risk(0.55, fx(o=2, r=8, c=8), fx(c=-12))),
+   ("Esperar tu momento", "Sin presión", fx(c=1)), positions=["MID"])
+ev("doble-cinco", "Trabajo sucio", "Te piden correr por los demás y olvidarte del arco rival.",
+   ("Hacerlo sin chistar", "El DT te adora, el cuerpo sufre", fx(c=9, f=-8, r=-2)),
+   ("Jugar tu juego", "Lucís más, se quejan", risk(0.5, fx(r=7), fx(c=-9))), positions=["MID"])
+ev("media-distancia", "La pegada", "Venís probando de afuera en las prácticas.",
+   ("Pegarle cada vez que puedas", "Goles lindos o enojo del nueve", risk(0.45, fx(o=2, r=6, c=6), fx(c=-7))),
+   ("Buscar al compañero", "El vestuario lo nota", fx(c=4)), positions=["MID"])
+# Delanteros
+ev("sequia", "Sequía", "Llevás ocho partidos sin convertir.",
+   ("Quedarte a definir solo", "Recuperás la puntería, cansa", fx(o=1, c=5, f=-5)),
+   ("Hablar con un psicólogo", "La cabeza primero", fx(c=12)),
+   ("Cambiar de botines y cábala", "Puede funcionar", risk(0.4, fx(c=14), fx(c=-4))), positions=["FWD"])
+ev("penal-discutido", "¿Quién patea?", "Penal en el último minuto y el capitán también quiere.",
+   ("Agarrar la pelota", "Héroe o villano", risk(0.7, fx(c=10, r=7), fx(c=-14, r=-6))),
+   ("Dejárselo", "El grupo queda entero", fx(c=2)), positions=["FWD"])
+ev("falso-nueve", "De espaldas al arco", "El DT quiere que bajes a armar juego.",
+   ("Aprender el papel", "Más completo, menos goles por un rato", risk(0.65, fx(o=2, c=3), fx(c=-6))),
+   ("Quedarte en el área", "Lo tuyo es el gol", fx(c=3, r=1)), positions=["FWD"])
+# Promesas
+ev("representa-familia", "Tu viejo opina", "Tu viejo quiere manejarte la carrera.",
+   ("Darle el lugar", "Confianza en casa, menos contactos", fx(c=8, r=-3)),
+   ("Ponerle límites", "Discusión fuerte, más profesional", fx(c=-6, r=5)), maxAge=21)
+ev("colegio", "Las materias", "Te quedan materias para terminar el secundario.",
+   ("Estudiar de noche", "Cansa, ordena la cabeza", fx(c=6, f=-5)),
+   ("Dejarlo para después", "Todo al fútbol", fx(o=1, c=-3)), maxAge=18)
+ev("pension", "La pensión", "Extrañás tu casa y en la pensión no dormís bien.",
+   ("Aguantar", "Te curte", risk(0.6, fx(o=1, c=4), fx(c=-10, f=-5))),
+   ("Volverte a vivir con tus viejos", "Descansás, viajás dos horas por día", fx(c=8, f=-6)), maxAge=18)
+ev("primer-sueldo", "El primer sueldo grande", "Nunca habías visto tanta plata junta.",
+   ("Comprar el auto", "Te ven agrandado", fx(c=6, r=-4, m=-40000)),
+   ("Ayudar en casa", "Tranquilidad", fx(c=8, m=-20000)),
+   ("Guardarla", "Nada cambia", {}), maxAge=22, when={"money": [40000, 10**10]})
+ev("reserva", "Bajar a Reserva", "El DT sugiere que sumes minutos en Reserva.",
+   ("Ir con ganas", "Jugás y crecés", fx(o=2, c=-3)),
+   ("Tomarlo mal", "Te quedás cerca de Primera", risk(0.35, fx(c=8), fx(o=-1, c=-8))), maxAge=20, roles=["Promesa"])
+ev("video-viral", "El caño viral", "Un caño tuyo en una práctica explota en redes.",
+   ("Subirte a la ola", "Fama rápida, algún compañero se molesta", fx(r=9, c=-2)),
+   ("Ni mencionarlo", "Humildad", fx(c=4)), maxAge=21)
+# Rol
+ev("suplente-eterno", "Siempre los últimos diez", "Entrás cuando ya está todo cocinado.",
+   ("Pedir más minutos", "Puede caer bien o mal", risk(0.5, fx(c=10), fx(c=-8, r=-2))),
+   ("Entrenar de más", "Mejorás, te exigís", fx(o=2, f=-9)), roles=["Rotación", "Promesa"])
+ev("referente", "Sos el referente", "El club arma la campaña de socios con tu cara.",
+   ("Poner el cuerpo", "Fama y compromisos", fx(r=8, f=-6)),
+   ("Pedir algo corto", "Cuidás el descanso", fx(r=3, f=2)), roles=["Estrella"])
+ev("marca-doble", "Te marcan entre dos", "Los rivales ya te estudiaron.",
+   ("Reinventar tu juego", "Cuesta, pero te eleva", risk(0.55, fx(o=2, c=4), fx(c=-8))),
+   ("Insistir con lo de siempre", "Lo conocido", fx(c=-3)), roles=["Estrella"])
+ev("asado", "El asado del plantel", "Venimos mal y alguien tiene que juntar al grupo.",
+   ("Organizarlo en tu casa", "Vestuario unido", fx(c=8, r=2, m=-5000)),
+   ("Ir y nada más", "Cumplís", fx(c=2)), roles=["Titular", "Estrella"])
+# Físico
+ev("ligamento", "La rodilla hace ruido", "El estudio muestra un ligamento tocado.",
+   ("Operarte ya", "Perdés ritmo, volvés entero", fx(f=15, o=-1, c=-6)),
+   ("Tratamiento conservador", "Puede aguantar o romperse", risk(0.55, fx(c=4), fx(f=-28, o=-3, c=-10))),
+   minAge=20, when={"fitness": [0, 60]})
+ev("dieta", "Nutricionista", "Te proponen un plan de comidas estricto.",
+   ("Cumplirlo a rajatabla", "Mejora el físico, amarga un poco", fx(f=11, c=-4)),
+   ("Cumplirlo a medias", "Algo suma", fx(f=4)))
+ev("sueno", "Dormir mal", "Te desvelás con la consola hasta las tres.",
+   ("Cortar la pantalla", "Recuperás mejor", fx(f=8, c=-2)),
+   ("Es mi momento de relax", "Ánimo arriba, piernas pesadas", fx(c=6, f=-8)), maxAge=29)
+ev("altura", "Partido en la altura", "Toca jugar a 3.600 metros.",
+   ("Correr como siempre", "Heroico o desastre", risk(0.4, fx(c=10, r=5, f=-6), fx(f=-14, c=-6))),
+   ("Regular las energías", "Inteligente", fx(f=-3)))
+ev("verano", "Las vacaciones", "Tenés tres semanas libres.",
+   ("Playa y nada más", "La cabeza agradece", fx(c=9, f=-4)),
+   ("Entrenar con un grupo privado", "Llegás volando", fx(o=1, f=6, m=-15000)),
+   ("Jugar torneos con amigos", "Divertido y peligroso", risk(0.75, fx(c=10), fx(f=-20))), minAge=18, when={"money": [15000, 10**10]})
+ev("fiebre", "Fiebre el día del partido", "Amaneciste con 38 y medio.",
+   ("Jugar igual", "Épica posible", risk(0.45, fx(r=8, c=10, f=-5), fx(f=-10, c=-5))),
+   ("Quedarte en cama", "Sensato", fx(f=3, c=-3)))
+# DT, dirigencia, hinchada
+ev("dt-te-pide", "Favor al DT", "El técnico está por caer y pide que el plantel lo banque.",
+   ("Salir a bancarlo", "Lealtad. Si se va igual, quedás pegado", risk(0.5, fx(c=10, r=4), fx(c=-6, r=-4))),
+   ("Guardar silencio", "Nadie te marca", fx(c=-2)), minAge=23)
+ev("contrato-pendiente", "Renovación trabada", "La dirigencia estira la firma de tu mejora.",
+   ("Presionar en público", "Cobrás más o te silban", risk(0.45, fx(m=200000, r=3), fx(c=-8, r=-7))),
+   ("Esperar callado", "Te lo reconocen de a poco", fx(c=2, m=40000)), minAge=20)
+ev("barra", "Apriete", "Un grupo de hinchas te espera a la salida y pide explicaciones.",
+   ("Frenar a hablar", "Puede calmar o desbordar", risk(0.6, fx(r=5, c=4), fx(c=-14))),
+   ("Irte por la otra puerta", "Evitás el problema", fx(c=-4, r=-3)), minAge=19)
+ev("gol-exclub", "Contra tu ex", "Te toca enfrentar al club que te formó.",
+   ("Si hay gol, gritarlo", "Sangre caliente", risk(0.5, fx(c=10, r=4), fx(r=-8, c=-4))),
+   ("Prometer no gritarlo", "Quedás como un señor", fx(r=5)), minAge=22)
+ev("arbitro", "El árbitro", "Te cobra todo en contra y ya no aguantás.",
+   ("Decirle de todo", "Desahogo caro", risk(0.3, fx(c=8), fx(r=-6, c=-6))),
+   ("Morderte la lengua", "Cabeza fría", fx(c=2)))
+ev("idioma", "El idioma", "No entendés la mitad de las charlas técnicas.",
+   ("Tomar clases", "Te integrás antes", fx(c=8, f=-2, m=-8000)),
+   ("Arreglarte con señas", "Cuesta más", risk(0.4, fx(c=3), fx(c=-9))), when={"money": [8000, 10**10]}, maxAge=30)
+# Fama
+ev("tv", "Invitación a la tele", "El programa más visto te quiere un lunes a la noche.",
+   ("Ir y divertirte", "Te conoce todo el país", risk(0.7, fx(r=10, c=4), fx(r=-6, c=-6))),
+   ("Agradecer y no ir", "Perfil bajo", fx(c=2)), when={"reputation": [40, 100]})
+ev("videojuego", "Tu cara en la tapa", "Una empresa de videojuegos te quiere en la portada.",
+   ("Aceptar la gira", "Mucha plata, muchos vuelos", fx(m=700000, r=8, f=-8)),
+   ("Solo la foto", "Menos plata, sin viajes", fx(m=200000, r=3)), when={"reputation": [70, 100]})
+ev("indumentaria", "Tu propia marca", "Te proponen lanzar ropa con tu nombre.",
+   ("Invertir €500 mil", "Negocio grande o papelón", risk(0.45, fx(m=1500000, r=5), fx(m=-500000, r=-4, c=-6))),
+   ("No es lo tuyo", "Seguís jugando", {}), when={"money": [500000, 10**10], "reputation": [50, 100]})
+ev("paparazzi", "Las fotos", "Te fotografiaron saliendo de un boliche a las seis.",
+   ("Desmentir", "Puede zafar o empeorar", risk(0.4, {}, fx(r=-10, c=-6))),
+   ("Reconocer el error", "Se apaga", fx(r=-3, c=2)), minAge=18, when={"reputation": [30, 100]})
+ev("premio-mes", "Jugador del mes", "Te premiaron y la ceremonia cae el día libre.",
+   ("Ir de gala", "Suma vidriera", fx(r=5, c=5, f=-3)),
+   ("Que lo reciba un familiar", "Descansás", fx(f=4)), roles=["Estrella", "Titular"], when={"confidence": [60, 100]})
+ev("lider-opina", "Una causa", "Te piden apoyar públicamente un reclamo social.",
+   ("Poner la cara", "Te admiran unos y te critican otros", risk(0.65, fx(r=9, c=3), fx(r=-6))),
+   ("Mantenerte al margen", "Sin ruido", {}), minAge=25, when={"reputation": [50, 100]})
+# Selección
+ev("lista-final", "La lista", "Sale la nómina de la Selección y estás en duda.",
+   ("Jugar al límite para que te vean", "Vidriera. Riesgo alto", risk(0.55, fx(r=9, c=8, f=-8), fx(f=-18, c=-8))),
+   ("Jugar normal", "Que hable el nivel", fx(c=1)), when={"ovr": [76, 99]})
+ev("renuncia", "La Selección desgasta", "Los viajes te están pasando factura.",
+   ("Tomarte un tiempo", "Alargás la carrera, la gente no entiende", fx(f=14, r=-9)),
+   ("Seguir yendo", "Orgullo y cansancio", fx(r=6, f=-9)), minAge=30, when={"ovr": [74, 99]})
+# Veteranos
+ev("veterano-suplente", "Pasan los años", "Un pibe de 19 te está peleando el puesto.",
+   ("Pelearle el puesto", "Orgullo. Castiga el físico", risk(0.45, fx(c=10, f=-8), fx(f=-12, c=-8))),
+   ("Ser el primer relevo", "Cuidás el cuerpo", fx(f=10, c=-3, r=2)), minAge=33)
+ev("ultimo-contrato", "El cheque", "Un empresario ofrece plata fuerte por jugar amistosos de exhibición.",
+   ("Aceptar", "Plata grande, menos prestigio", fx(m=2000000, r=-8, f=-6)),
+   ("Rechazar", "Primero la competencia", fx(r=5, c=4)), minAge=32, when={"reputation": [45, 100]})
+ev("palco", "Ofertas de la tele", "Un canal quiere que comentes partidos en tus días libres.",
+   ("Probar", "Pensás en el después", fx(m=150000, r=5, f=-4)),
+   ("Todavía no", "Foco", fx(c=3)), minAge=34)
+ev("despedida", "¿El último año?", "Los periodistas preguntan si te retirás.",
+   ("Decir que queda cuerda", "Te obliga a rendir", risk(0.5, fx(c=12), fx(c=-10))),
+   ("Disfrutar sin fechas", "Liviano", fx(c=6, r=2)), minAge=35)
+ev("mentor-final", "El vestuario te escucha", "El club te pide que ordenes a los jóvenes.",
+   ("Asumirlo", "Legado y energía gastada", fx(r=7, c=6, f=-4)),
+   ("Ocuparte de lo tuyo", "Piernas frescas", fx(f=6)), minAge=32)
+
+ev("lluvia", "La cancha es un barrial", "Diluvia, el pasto no existe y el partido se juega igual.",
+   ("Trabar todo", "La hinchada lo ama. Riesgo de golpe", risk(0.65, fx(r=5, c=7), fx(f=-12))),
+   ("Cuidar las piernas", "Partido discreto", fx(f=2, c=-2)))
+ev("cabala", "La cábala", "Un compañero te jura que la racha es por no cambiarte las medias.",
+   ("Seguir la cábala", "Ayuda a creer", fx(c=6)),
+   ("Reírte", "A él no le causa gracia", fx(c=1, r=1)),
+   ("Proponer una propia", "El vestuario se engancha", risk(0.5, fx(c=9), fx(c=-4))))
+ev("charla-juveniles", "Charla en inferiores", "Te piden hablarles a los chicos del club.",
+   ("Ir y contar tu historia", "Suma cariño", fx(r=5, c=4, f=-2)),
+   ("Mandar un video", "Cumplís", fx(r=1)), minAge=21)
+
 out = Path(__file__).resolve().parent.parent / "src/data/football.json"
 out.write_text(json.dumps({"events": E}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(E), "eventos")
