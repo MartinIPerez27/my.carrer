@@ -1,1 +1,130 @@
-[]
+[
+ {
+  "id": "goals",
+  "label": "Goles oficiales en la carrera",
+  "value": 992,
+  "holder": "Cristiano Ronaldo",
+  "asOf": "23/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_footballers_with_500_or_more_goals"
+ },
+ {
+  "id": "assists",
+  "label": "Asistencias en la carrera",
+  "value": 428,
+  "holder": "Lionel Messi (criterio Opta)",
+  "asOf": "23/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_world_association_football_records"
+ },
+ {
+  "id": "matches",
+  "label": "Partidos oficiales",
+  "value": 1461,
+  "holder": "Fábio",
+  "asOf": "13/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_1,000_or_more_official_appearances"
+ },
+ {
+  "id": "titles",
+  "label": "Títulos en la élite",
+  "value": 44,
+  "holder": "Lionel Messi",
+  "asOf": "23/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_world_association_football_records"
+ },
+ {
+  "id": "seasonGoals",
+  "label": "Goles en una temporada",
+  "value": 96,
+  "holder": "Fred Roberts, Glentoran 1930-31",
+  "asOf": "23/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_world_association_football_records"
+ },
+ {
+  "id": "clubGoals",
+  "label": "Goles para un mismo club",
+  "value": 672,
+  "holder": "Lionel Messi, Barcelona",
+  "asOf": "23/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_footballers_with_500_or_more_goals"
+ },
+ {
+  "id": "clubMatches",
+  "label": "Partidos en un mismo club",
+  "value": 1197,
+  "holder": "Rogério Ceni, São Paulo",
+  "asOf": "13/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_1,000_or_more_official_appearances"
+ },
+ {
+  "id": "cleanSheets",
+  "label": "Vallas invictas",
+  "value": 568,
+  "holder": "Ray Clemence",
+  "asOf": "23/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_world_association_football_records"
+ },
+ {
+  "id": "ballon",
+  "label": "Balones de Oro",
+  "value": 8,
+  "holder": "Lionel Messi",
+  "asOf": "31/12/2026",
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "boot",
+  "label": "Botas de Oro",
+  "value": 6,
+  "holder": "Lionel Messi",
+  "asOf": "31/12/2026",
+  "source": "https://en.wikipedia.org/wiki/European_Golden_Shoe"
+ },
+ {
+  "id": "caps",
+  "label": "Partidos en la Selección",
+  "value": 234,
+  "holder": "Cristiano Ronaldo",
+  "asOf": "17/11/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_100_or_more_international_caps"
+ },
+ {
+  "id": "natGoals",
+  "label": "Goles en la Selección",
+  "value": 146,
+  "holder": "Cristiano Ronaldo",
+  "asOf": "17/11/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_50_or_more_international_goals"
+ },
+ {
+  "id": "worldCupGoals",
+  "label": "Goles en Mundiales",
+  "value": 22,
+  "holder": "Kylian Mbappé",
+  "asOf": "19/07/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_top_goalscorers"
+ },
+ {
+  "id": "worldCupEdition",
+  "label": "Goles en un solo Mundial",
+  "value": 13,
+  "holder": "Just Fontaine, 1958",
+  "asOf": "19/07/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_top_goalscorers"
+ },
+ {
+  "id": "worldCups",
+  "label": "Mundiales ganados",
+  "value": 3,
+  "holder": "Pelé",
+  "asOf": "31/12/2026",
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_winning_players"
+ },
+ {
+  "id": "libertadores",
+  "label": "Copas Libertadores",
+  "value": 6,
+  "holder": "Francisco Sá",
+  "asOf": "31/12/2026",
+  "source": "https://en.wikipedia.org/wiki/Francisco_S%C3%A1"
+ }
+]

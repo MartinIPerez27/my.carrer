@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import extra from '../src/data/extra.json';
 import football from '../src/data/football.json';
+import records from '../src/data/records.json';
+import { marks } from '../src/engine/records';
 import { choose, newCareer, type Game } from '../src/engine/career';
 import { rand } from '../src/engine/rng';
 import { buildWorld, type Catalog } from '../src/engine/world';
@@ -136,6 +138,11 @@ describe('motor de fútbol', () => {
     for (let seed = 1; seed <= 300; seed++) for (const s of play(seed, smart).c.history) for (const t of s.titles) won.add(t);
     for (const t of ['Supercopa de España', 'Community Shield', 'Supercopa de Europa', 'Recopa Sudamericana', 'Mundial de Clubes']) expect([...won]).toContain(t);
   }, 60_000);
+
+  it('cada récord se puede comparar con la carrera', () => {
+    const m = marks(play(3).c, game.world);
+    for (const r of records) expect(Number.isFinite(m[r.id]), r.id).toBe(true);
+  });
 
   it('hay ascensos y descensos', () => {
     const { c } = play(5);

@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "datos": "python3 tools/fc27.py && python3 tools/extra.py && python3 tools/events_football.py"
+    "datos": "python3 tools/fc27.py && python3 tools/extra.py && python3 tools/events_football.py && python3 tools/records.py"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
