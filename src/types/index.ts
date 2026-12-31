@@ -56,12 +56,15 @@ export interface Season {
   move?: 'ascenso' | 'descenso';
 }
 
+export type Archetype = 'goleador' | 'creador' | 'todoterreno';
+
 export interface PlayerInput {
   name: string;
   surname: string;
   nation: string;
   number: number;
   position: Position;
+  archetype: Archetype;
   rhythm: Rhythm;
 }
 
@@ -82,5 +85,7 @@ export interface Career {
   seen: Record<string, number>;
   history: Season[];
   pending: Decision | null;
+  /** Lo que provocó la última elección, sin mezclar con la temporada. */
+  last: { title: string; choice: string; delta: Attrs; seasons: number } | null;
   retired: boolean;
 }

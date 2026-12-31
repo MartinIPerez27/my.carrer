@@ -14,7 +14,7 @@ const random: Strategy = (c, d) => Math.floor(rand(d) * c.pending!.options.lengt
 
 function play(seed: number, strategy = random, rhythm: Rhythm = 'intensa', position: Position = 'FWD') {
   const dice = { rng: seed * 7919 };
-  let c = newCareer(game, { name: 'Test', surname: 'Uno', nation: 'Argentina', number: 10, position, rhythm }, seed);
+  let c = newCareer(game, { name: 'Test', surname: 'Uno', nation: 'Argentina', number: 10, position, rhythm, archetype: 'goleador' }, seed);
   let steps = 0;
   while (!c.retired) {
     if (!c.pending) throw new Error('Carrera trabada sin decisión');
@@ -91,6 +91,9 @@ describe('motor de fútbol', () => {
     };
     const a = stats(random), b = stats(smart);
     console.table({ azar: a, decidiendo: b });
+    // Un delantero promedio no puede amenazar el récord de la historia (unos 900 goles).
+    expect(a.goals).toBeLessThan(330);
+    expect(b.goals).toBeLessThan(450);
     expect(a.ballon).toBeLessThan(0.08);
     expect(b.ballon).toBeLessThan(0.25);
     expect(b.peak).toBeGreaterThan(a.peak + 1);

@@ -12,7 +12,7 @@ export function newCareer(game: Game, player: PlayerInput, seed: number): Career
   const c: Career = {
     version: 1, rng: seed | 0, player, potential: 0, year: START_YEAR, age: 16,
     attrs: { ovr: 0, fitness: 90, confidence: 55, reputation: 5, money: 0 },
-    clubId: 0, ownerId: null, moved: {}, seen: {}, history: [], pending: null, retired: false,
+    clubId: 0, ownerId: null, moved: {}, seen: {}, history: [], pending: null, last: null, retired: false,
   };
   c.potential = 68 + int(c, 0, 13) + (rand(c) < 0.15 ? int(c, 4, 11) : 0);
   c.attrs.ovr = int(c, 52, 60);
@@ -39,6 +39,9 @@ export function choose(game: Game, prev: Career, index: number): Career {
   if (!d || !option) throw new Error('No hay una decisión con esa opción');
   c.pending = null;
   apply(c, option.effect);
+  const delta = { ...c.attrs };
+  for (const k of Object.keys(delta) as (keyof typeof delta)[]) delta[k] -= prev.attrs[k];
+  c.last = { title: d.title, choice: option.label, delta, seasons: prev.history.length };
   if (c.retired) return c;
 
   if (d.kind === 'cantera') return openSeason(game, c);
