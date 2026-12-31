@@ -59,6 +59,7 @@ export interface Season {
   blocks?: number;
   wins?: number;
   streak?: number;
+  news?: string[];
   assists: number;
   cleanSheets: number;
   leaguePosition: number;
@@ -91,6 +92,8 @@ export interface Career {
   rng: number;
   player: PlayerInput;
   potential: number;
+  /** NBA: nivel de cada franquicia en esta partida y lo que todavía le falta crecer por sus Drafts. */
+  franchises?: Record<number, { level: number; growth: number[] }>;
   /** Contrato NBA: temporadas que quedan y sueldo anual. */
   contract?: { years: number; salary: number };
   year: number;

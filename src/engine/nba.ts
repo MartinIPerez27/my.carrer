@@ -1,5 +1,6 @@
 import type { Career, Club, Decision, NbaPosition, Option, PlayerInput, Role, Season, World } from '../types';
 import { clamp, int, rand } from './rng';
+import { leagueNow, offseason, tier } from './franchises';
 import { effective } from './season';
 import { clubById } from './world';
 
@@ -38,7 +39,8 @@ export function newCareer(player: PlayerInput, seed: number): Career {
 const contractFor = (ovr: number) => Math.round(clamp(1_200_000 * Math.pow(1.17, ovr - 68), 1_200_000, 60_000_000) / 100_000) * 100_000;
 
 /** El equipo y el pick salen de cómo llegás: los de lotería caen en franquicias flojas. */
-export function draft(c: Career, world: World): void {
+export function draft(c: Career, base: World): void {
+  const world = leagueNow(c, base);
   const score = c.attrs.ovr + (c.potential - 80) * 0.5 + c.attrs.reputation * 0.08 + rand(c) * 7;
   const pick = score >= 76 ? int(c, 1, 14) : score >= 70 ? int(c, 15, 30) : score >= 64 ? int(c, 31, 60) : 0;
   const sorted = [...world.clubs].sort((a, b) => a.strength - b.strength);
@@ -65,7 +67,8 @@ const SHAPE: Record<NbaPosition, [number, number, number, number, number]> = {
   PG: [0.97, 6.5, 3.8, 1.5, 0.3], SG: [1.05, 3.8, 4, 1.3, 0.4], SF: [1, 3.2, 5.6, 1.2, 0.7], PF: [0.96, 2.6, 8, 0.9, 1.1], C: [0.92, 2.2, 10, 0.8, 1.7],
 };
 
-export function playSeason(c: Career, world: World): Season {
+export function playSeason(c: Career, base: World): Season {
+  const world = leagueNow(c, base);
   const club = clubById(world, c.clubId);
   const role = roleAt(c, club);
   const eff = effective(c);
@@ -99,8 +102,8 @@ export function playSeason(c: Career, world: World): Season {
 
   const titles: string[] = [];
   const awards: string[] = [];
+  const other = conf(club.leagueId === EAST ? WEST : EAST);
   if (rank <= 8) {
-    const other = conf(club.leagueId === EAST ? WEST : EAST);
     const power = club.strength + boost;
     const beats = (rival: number) => rand(c) < 1 / (1 + Math.exp(-(power - rival) / 2.5));
     const rivals = [mine[8 - rank]![0], mine[int(c, 0, 3)]![0], mine[int(c, 0, 1)]![0], other[int(c, 0, 1)]![0]];
@@ -140,7 +143,9 @@ export function playSeason(c: Career, world: World): Season {
   a.money += (c.contract?.salary ?? 1_200_000) + Math.round(a.reputation ** 2 * 800);
   if (c.contract) c.contract.years--;
 
-  return { year: c.year, age: c.age, clubId: club.id, leagueId: club.leagueId, leagueName: world.leagues.find((l) => l.id === club.leagueId)!.name,
+  const news = offseason(c, world, [...mine, ...other].sort((a, b) => a[1] - b[1]).map(([k]) => k));
+
+  return { news, year: c.year, age: c.age, clubId: club.id, leagueId: club.leagueId, leagueName: world.leagues.find((l) => l.id === club.leagueId)!.name,
     role, matches, goals: Math.round(ppg * matches), assists: Math.round(apg * matches), rebounds: Math.round(rpg * matches),
     steals: Math.round(spg * matches), blocks: Math.round(bpg * matches), wins, streak, cleanSheets: 0,
     leaguePosition: rank, ovr: a.ovr, titles, awards, caps, natGoals };
@@ -161,10 +166,11 @@ function others(c: Career, world: World, n: number): Club[] {
 }
 
 function move(c: Career, club: Club, verb: string, hint: string): Option {
-  return { label: `${verb} ${club.name}`, hint: `${hint}. Rol: ${roleAt(c, club)}`, effect: { clubId: club.id, confidence: roleAt(c, club) === 'Promesa' ? -5 : 3 } };
+  return { label: `${verb} ${club.name}`, hint: `${tier(club.strength)}. ${hint}. Rol: ${roleAt(c, club)}`, effect: { clubId: club.id, confidence: roleAt(c, club) === 'Promesa' ? -5 : 3 } };
 }
 
-export function deadline(c: Career, world: World): Decision | null {
+export function deadline(c: Career, base: World): Decision | null {
+  const world = leagueNow(c, base);
   if (rand(c) > 0.45) return null;
   const [a, b] = others(c, world, 2);
   return {
@@ -178,7 +184,8 @@ export function deadline(c: Career, world: World): Decision | null {
   };
 }
 
-export function summer(c: Career, world: World): Decision {
+export function summer(c: Career, base: World): Decision {
+  const world = leagueNow(c, base);
   const here = clubById(world, c.clubId);
   const expired = !c.contract || c.contract.years <= 0;
   const pay = contractFor(c.attrs.ovr);
