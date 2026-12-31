@@ -27,6 +27,8 @@ Los clubes, jugadores y escudos salen de las páginas de ratings de EA SPORTS FC
 
 Las franquicias, eventos y récords de la NBA están en `tools/nba.py`, y los logos vienen de DINASTIA-NBA. El nivel inicial de cada franquicia es una estimación; después cambia con el Draft, la edad del plantel y el mercado.
 
+La Copa MX está incluida aunque en la realidad no se juega desde la edición 2019-20.
+
 Los récords salen de Wikipedia, verificados el 31/12/2026 (`tools/records.py`, con la fuente de cada uno).
 
 ```bash

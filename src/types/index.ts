@@ -92,6 +92,8 @@ export interface Career {
   rng: number;
   player: PlayerInput;
   potential: number;
+  /** Fútbol: cuánto subió o bajó cada club en esta partida respecto de su nivel inicial. */
+  power?: Record<number, number>;
   /** NBA: nivel de cada franquicia en esta partida y lo que todavía le falta crecer por sus Drafts. */
   franchises?: Record<number, { level: number; growth: number[] }>;
   /** Contrato NBA: temporadas que quedan y sueldo anual. */

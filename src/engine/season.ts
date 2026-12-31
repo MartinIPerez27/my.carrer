@@ -1,4 +1,5 @@
 import type { Career, Club, FootballPosition, Role, Season, World } from '../types';
+import { clubsNow, evolve } from './clubs';
 import { clamp, int, rand } from './rng';
 import { clubCups, ELITE, nationalYear } from './tournaments';
 import { clubById, leagueOf, playLeagues } from './world';
@@ -22,7 +23,9 @@ const BASE_MATCHES: Record<Role, number> = { Promesa: 9, Rotación: 22, Titular:
 const GOALS: Record<FootballPosition, number> = { GK: 0, DEF: 0.06, MID: 0.17, FWD: 0.28 };
 const ASSISTS: Record<FootballPosition, number> = { GK: 0, DEF: 0.07, MID: 0.24, FWD: 0.16 };
 
-export function playSeason(c: Career, world: World): Season {
+export function playSeason(c: Career, base: World): Season {
+  const world = clubsNow(c, base);
+  const before = { ...c.moved };
   const club = clubById(world, c.clubId);
   const leagueId = leagueOf(c, club);
   const league = world.leagues.find((l) => l.id === leagueId)!;
@@ -75,7 +78,9 @@ export function playSeason(c: Career, world: World): Season {
   a.reputation = clamp(a.reputation + Math.round(clamp(stage * minutes, -3, 6) + Math.min(3, titles.length) * 3 + awards.length * 8 - (c.age > 33 ? 3 : 0)), 0, 100);
   a.money += salary(a.ovr) + Math.round(a.reputation ** 2 * 120);
 
-  return { year: c.year, age: c.age, clubId: club.id, leagueId, leagueName: league.name, role, matches, goals, assists, cleanSheets,
+  const news = evolve(c, base, before);
+
+  return { news, year: c.year, age: c.age, clubId: club.id, leagueId, leagueName: league.name, role, matches, goals, assists, cleanSheets,
     leaguePosition, ovr: a.ovr, titles, awards, move, caps: nat.caps, natGoals: nat.goals, worldCupGoals: nat.worldCupGoals };
 }
 

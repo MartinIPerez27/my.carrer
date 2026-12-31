@@ -20,7 +20,7 @@ export function Records({ careers, game, title = 'Contra la historia' }: { caree
               <p className="flex justify-between gap-2 text-sm font-semibold"><span>{r.label}</span><span className="shrink-0 font-marcador text-lg">{mine} / {r.value}</span></p>
               <div className="h-1.5 bg-black/30"><div className="h-full bg-(--club)" style={{ width: `${Math.min(100, (mine / r.value) * 100)}%` }} /></div>
               <p className="text-xs opacity-75">
-                {beat ? '¡Récord batido! Antes: ' : ''}{r.holder} · <a className="underline" href={r.source} target="_blank" rel="noreferrer">{r.asOf.startsWith('según') ? r.asOf : `al ${r.asOf}`}</a>
+                {beat ? '¡Récord batido! Antes: ' : ''}{r.holder} · <a className="underline" href={r.source} target="_blank" rel="noreferrer">al {r.asOf}</a>
                 {careers.length > 1 && mine > 0 ? ` · Tu mejor: ${best!.c.player.surname}` : ''}
               </p>
             </li>

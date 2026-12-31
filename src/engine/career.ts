@@ -1,5 +1,6 @@
 import type { Career, Club, Decision, Effect, EventDef, Option, PlayerInput, World } from '../types';
 import { clamp, int, rand } from './rng';
+import { ambition, clubsNow } from './clubs';
 import * as nba from './nba';
 import type { RecordDef } from './records';
 import { playSeason, roleAt, salary } from './season';
@@ -47,7 +48,7 @@ export function choose(game: Game, prev: Career, index: number): Career {
   const delta = { ...c.attrs };
   for (const k of Object.keys(delta) as (keyof typeof delta)[]) delta[k] -= prev.attrs[k];
   c.last = { title: d.title, choice: option.label, delta, seasons: prev.history.length };
-  if (c.retired) return c;
+  if (c.retired) { delete c.power; return c; }
 
   if (d.kind === 'cantera') {
     if (isNba(c)) nba.draft(c, game.world);
@@ -116,6 +117,7 @@ function advance(game: Game, c: Career): void {
   c.history.push(isNba(c) ? nba.playSeason(c, game.world) : playSeason(c, game.world));
   c.year++;
   c.age++;
+  if (mustRetire(c)) delete c.power; // ya no hace falta y ocupa lugar en el guardado
 }
 
 const mustRetire = (c: Career) => c.age >= 41 || (c.age >= 33 && c.attrs.ovr < (isNba(c) ? 66 : 58)) || (c.age >= 32 && c.attrs.fitness < 15);
@@ -149,10 +151,11 @@ function pick<T>(c: Career, list: T[], n: number): T[] {
 
 /** Clubes que hoy te querrían: nivel parecido al tuyo, más alto cuanta más reputación. */
 function suitors(game: Game, c: Career, n: number): Club[] {
+  const world = clubsNow(c, game.world);
   const target = c.attrs.ovr + (c.age <= 21 ? 3 : 0) + (c.attrs.reputation - 40) / 15;
-  const near = game.world.clubs.filter((k) => k.id !== c.clubId && k.id !== c.ownerId && Math.abs(k.strength - target) <= 4);
+  const near = world.clubs.filter((k) => k.id !== c.clubId && k.id !== c.ownerId && Math.abs(k.strength - target) <= 4);
   const pool = near.length >= n ? near
-    : [...game.world.clubs].sort((a, b) => Math.abs(a.strength - target) - Math.abs(b.strength - target)).slice(0, 20);
+    : [...world.clubs].sort((a, b) => Math.abs(a.strength - target) - Math.abs(b.strength - target)).slice(0, 20);
   return pick(c, pool, n);
 }
 
@@ -161,30 +164,32 @@ function offer(c: Career, world: World, club: Club, verb: string, loan = false):
   const role = roleAt(c, club);
   return {
     label: `${verb} ${club.name}`,
-    hint: `${league.name} (${league.country}). Rol: ${role}`,
+    hint: `${league.name} (${league.country}). ${ambition(c, world, club)}. Rol: ${role}`,
     effect: { clubId: club.id, loan, confidence: role === 'Promesa' ? -5 : role === 'Rotación' ? 0 : 4 },
   };
 }
 
 function winterMarket(game: Game, c: Career): Decision | null {
   if (rand(c) > 0.55) return null;
-  const loan = c.age <= 23 && c.ownerId === null && roleAt(c, clubById(game.world, c.clubId)) !== 'Estrella';
+  const world = clubsNow(c, game.world);
+  const loan = c.age <= 23 && c.ownerId === null && roleAt(c, clubById(world, c.clubId)) !== 'Estrella';
   const clubs = suitors(game, c, 2);
   return {
     id: 'invierno', kind: 'invierno', title: 'Mercado de mitad de año',
     text: loan ? 'Aparecieron clubes para llevarte a préstamo.' : 'Tu representante tiene llamados antes de que cierre el libro de pases.',
     options: [
-      ...clubs.map((k) => offer(c, game.world, k, loan ? 'Préstamo a' : 'Irte a', loan)),
-      { label: `Seguir en ${clubById(game.world, c.clubId).name}`, hint: 'El grupo lo valora', effect: { confidence: 3 } },
+      ...clubs.map((k) => offer(c, world, k, loan ? 'Préstamo a' : 'Irte a', loan)),
+      { label: `Seguir en ${clubById(world, c.clubId).name}`, hint: 'El grupo lo valora', effect: { confidence: 3 } },
     ],
   };
 }
 
 function summerMarket(game: Game, c: Career): Decision {
+  const world = clubsNow(c, game.world);
   const home = c.ownerId ?? c.clubId;
   const clubs = suitors(game, c, 2).filter((k) => k.id !== home);
-  const options = clubs.map((k) => offer(c, game.world, k, 'Fichar por'));
-  const stay = offer(c, game.world, clubById(game.world, home), c.ownerId === null ? 'Renovar con' : 'Volver a');
+  const options = clubs.map((k) => offer(c, world, k, 'Fichar por'));
+  const stay = offer(c, world, clubById(world, home), c.ownerId === null ? 'Renovar con' : 'Volver a');
   stay.effect.money = Math.round(salary(c.attrs.ovr) * 0.2);
   options.push(stay);
   if (c.age >= 34) options.push({ label: 'Retirarte', hint: 'Cerrás la carrera', effect: { retire: true } });

@@ -10,7 +10,7 @@ const CUPS: Record<string, string> = {
   Argentina: 'Copa Argentina', Brasil: 'Copa do Brasil', Inglaterra: 'FA Cup', 'España': 'Copa del Rey',
   Italia: 'Coppa Italia', Alemania: 'DFB-Pokal', Francia: 'Coupe de France', Portugal: 'Taça de Portugal',
   'Países Bajos': 'KNVB Beker', 'Bélgica': 'Copa de Bélgica', Escocia: 'Scottish Cup', 'Turquía': 'Copa de Turquía',
-  'Estados Unidos': 'US Open Cup', 'Arabia Saudita': 'King’s Cup',
+  'Estados Unidos': 'US Open Cup', 'Arabia Saudita': 'King’s Cup', 'México': 'Copa MX',
 };
 
 const SUPERCUPS: Record<string, string> = {
@@ -27,7 +27,8 @@ function superCups(c: Career, league: League, clubId: number): string[] {
   if (!last || last.clubId !== clubId || league.tier !== 1) return [];
   const prev = last.titles;
   const domestic = CUPS[league.country];
-  const champion = prev.some((t) => t === domestic || (t !== undefined && t === last.leagueName));
+  // El Campeón de Campeones mexicano es solo entre campeones de liga.
+  const champion = prev.some((t) => (t === domestic && league.country !== 'México') || (t !== undefined && t === last.leagueName));
   const won: string[] = [];
   const name = SUPERCUPS[league.country];
   if (name && champion && rand(c) < 0.5) won.push(name);

@@ -1682,6 +1682,1043 @@
      }
     }
    ]
+  },
+  {
+   "id": "madrugada",
+   "title": "Tiros al amanecer",
+   "text": "El utilero te abre el gimnasio a las seis.",
+   "options": [
+    {
+     "label": "Ir todos los días",
+     "hint": "Mejorás, dormís poco",
+     "effect": {
+      "ovr": 2,
+      "fitness": -8
+     }
+    },
+    {
+     "label": "Tres veces por semana",
+     "hint": "Equilibrado",
+     "effect": {
+      "ovr": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "libres",
+   "title": "Los tiros libres",
+   "text": "Fallaste dos que costaron el partido.",
+   "options": [
+    {
+     "label": "Quedarte hasta meter 500",
+     "hint": "Obsesión sana",
+     "effect": {
+      "fitness": -4,
+      "confidence": 6
+     }
+    },
+    {
+     "label": "No darle vueltas",
+     "hint": "Confiar",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": 5
+       },
+       "bad": {
+        "confidence": -8
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mano-mala",
+   "title": "La mano débil",
+   "text": "Todos los rivales te mandan para ese lado.",
+   "maxAge": 26,
+   "options": [
+    {
+     "label": "Entrenarla en juegos",
+     "hint": "Incómodo al principio",
+     "effect": {
+      "chance": {
+       "p": 0.65,
+       "good": {
+        "ovr": 3
+       },
+       "bad": {
+        "confidence": -6
+       }
+      }
+     }
+    },
+    {
+     "label": "Fuera de la cancha",
+     "hint": "Lento y seguro",
+     "effect": {
+      "ovr": 1,
+      "fitness": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoga",
+   "title": "Yoga",
+   "text": "Un veterano jura que le alargó la carrera.",
+   "minAge": 28,
+   "options": [
+    {
+     "label": "Probar",
+     "hint": "Ganás físico",
+     "effect": {
+      "fitness": 8
+     }
+    },
+    {
+     "label": "No es lo tuyo",
+     "hint": "Sin cambios",
+     "effect": {
+      "confidence": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "conmocion",
+   "title": "Golpe en la cabeza",
+   "text": "Chocaste y estuviste mareado.",
+   "options": [
+    {
+     "label": "Cumplir el protocolo",
+     "hint": "Lo sano",
+     "effect": {
+      "fitness": 4,
+      "confidence": -3
+     }
+    },
+    {
+     "label": "Decir que estás bien",
+     "hint": "Peligroso",
+     "effect": {
+      "chance": {
+       "p": 0.4,
+       "good": {
+        "reputation": 4
+       },
+       "bad": {
+        "fitness": -20,
+        "reputation": -6
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "espalda",
+   "title": "La espalda",
+   "text": "Te levantás duro todas las mañanas.",
+   "minAge": 29,
+   "options": [
+    {
+     "label": "Rutina de core",
+     "hint": "Constancia",
+     "effect": {
+      "ovr": -1,
+      "fitness": 10
+     }
+    },
+    {
+     "label": "Analgésicos y a jugar",
+     "hint": "Pan para hoy",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": 4
+       },
+       "bad": {
+        "fitness": -18
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "peso",
+   "title": "Volviste pesado",
+   "text": "La balanza marca cinco kilos de más.",
+   "options": [
+    {
+     "label": "Dieta estricta",
+     "hint": "Sacrificio",
+     "effect": {
+      "fitness": 10,
+      "confidence": -4
+     }
+    },
+    {
+     "label": "Se baja jugando",
+     "hint": "Riesgo",
+     "effect": {
+      "chance": {
+       "p": 0.4,
+       "good": {
+        "confidence": 3
+       },
+       "bad": {
+        "fitness": -14,
+        "reputation": -5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "zaga-rival",
+   "title": "El novato rival",
+   "text": "Un recién llegado dice que te va a anular.",
+   "minAge": 24,
+   "options": [
+    {
+     "label": "Salir a buscarlo",
+     "hint": "Duelo de la semana",
+     "effect": {
+      "chance": {
+       "p": 0.6,
+       "good": {
+        "confidence": 9,
+        "reputation": 9
+       },
+       "bad": {
+        "confidence": -8,
+        "reputation": -5
+       }
+      }
+     }
+    },
+    {
+     "label": "Ignorarlo",
+     "hint": "Jugás tu partido",
+     "effect": {
+      "confidence": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tanking",
+   "title": "Equipo en liquidación",
+   "text": "La franquicia apunta al Draft y te piden jugar menos en marzo.",
+   "options": [
+    {
+     "label": "Acatar",
+     "hint": "Cuidás el físico",
+     "effect": {
+      "fitness": 10,
+      "confidence": -6
+     }
+    },
+    {
+     "label": "Exigir jugar",
+     "hint": "La gente te banca",
+     "effect": {
+      "fitness": -6,
+      "confidence": 3,
+      "reputation": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "asistente",
+   "title": "Plan individual",
+   "text": "Un asistente te ofrece una hora extra diaria.",
+   "maxAge": 27,
+   "options": [
+    {
+     "label": "Aceptar",
+     "hint": "Mejorás con desgaste",
+     "effect": {
+      "ovr": 2,
+      "fitness": -6
+     }
+    },
+    {
+     "label": "Ver video en casa",
+     "hint": "Liviano",
+     "effect": {
+      "ovr": 1,
+      "confidence": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "banco-fria",
+   "title": "Cuartos sin entrar",
+   "text": "El entrenador te tuvo sentado todo el final.",
+   "roles": [
+    "Promesa",
+    "Rotación"
+   ],
+   "options": [
+    {
+     "label": "Pedir explicaciones",
+     "hint": "Puede caer mal",
+     "effect": {
+      "chance": {
+       "p": 0.55,
+       "good": {
+        "confidence": 8
+       },
+       "bad": {
+        "confidence": -8,
+        "reputation": -3
+       }
+      }
+     }
+    },
+    {
+     "label": "Responder en la práctica",
+     "hint": "Paciencia",
+     "effect": {
+      "ovr": 1,
+      "confidence": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jugada-final",
+   "title": "Te dibujan la jugada",
+   "text": "Primera vez que la última es para vos.",
+   "roles": [
+    "Rotación",
+    "Titular"
+   ],
+   "options": [
+    {
+     "label": "Tirar",
+     "hint": "Para eso estás",
+     "effect": {
+      "chance": {
+       "p": 0.45,
+       "good": {
+        "confidence": 15,
+        "reputation": 8
+       },
+       "bad": {
+        "confidence": -9
+       }
+      }
+     }
+    },
+    {
+     "label": "Asistir al que está solo",
+     "hint": "Lectura de juego",
+     "effect": {
+      "confidence": 4,
+      "reputation": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "foto-rival",
+   "title": "Foto con la camiseta equivocada",
+   "text": "Te sacaron con los colores del clásico rival.",
+   "options": [
+    {
+     "label": "Pedir disculpas",
+     "hint": "Se enfría",
+     "effect": {
+      "confidence": -2,
+      "reputation": -2
+     }
+    },
+    {
+     "label": "Reírte del tema",
+     "hint": "Puede explotar",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "reputation": 5
+       },
+       "bad": {
+        "confidence": -5,
+        "reputation": -9
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "redes",
+   "title": "Trasnoche en redes",
+   "text": "Contestaste comentarios a las tres de la mañana.",
+   "when": {
+    "money": [
+     50000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Contratar a alguien",
+     "hint": "Orden",
+     "effect": {
+      "confidence": 6,
+      "money": -50000
+     }
+    },
+    {
+     "label": "Seguir vos",
+     "hint": "Auténtico y expuesto",
+     "effect": {
+      "chance": {
+       "p": 0.45,
+       "good": {
+        "reputation": 7
+       },
+       "bad": {
+        "confidence": -6,
+        "reputation": -8
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "documental",
+   "title": "Documental",
+   "text": "Una plataforma quiere seguirte toda la temporada.",
+   "when": {
+    "reputation": [
+     60,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "Abrir la puerta",
+     "hint": "Fama y ruido",
+     "effect": {
+      "chance": {
+       "p": 0.65,
+       "good": {
+        "reputation": 10,
+        "money": 1500000
+       },
+       "bad": {
+        "confidence": -10,
+        "reputation": 3,
+        "money": 1500000
+       }
+      }
+     }
+    },
+    {
+     "label": "Cerrarla",
+     "hint": "Privacidad",
+     "effect": {
+      "confidence": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "familia-cerca",
+   "title": "La familia se muda",
+   "text": "Quieren venir a vivir con vos.",
+   "maxAge": 25,
+   "when": {
+    "money": [
+     200000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Traerlos",
+     "hint": "Contención",
+     "effect": {
+      "confidence": 10,
+      "money": -200000
+     }
+    },
+    {
+     "label": "Visitas cortas",
+     "hint": "Concentración",
+     "effect": {
+      "ovr": 1,
+      "confidence": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "hijo",
+   "title": "Nace tu primer hijo",
+   "text": "El parto cae en medio de una gira.",
+   "minAge": 25,
+   "options": [
+    {
+     "label": "Volver a casa",
+     "hint": "Lo que importa",
+     "effect": {
+      "fitness": -3,
+      "confidence": 12,
+      "reputation": 2
+     }
+    },
+    {
+     "label": "Jugar y volver después",
+     "hint": "La prensa opina",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": -3,
+        "reputation": 3
+       },
+       "bad": {
+        "confidence": -8,
+        "reputation": -4
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "entorno",
+   "title": "El entorno",
+   "text": "Amigos de la infancia viven de tu sueldo.",
+   "when": {
+    "money": [
+     2000000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Poner límites",
+     "hint": "Duele, ordena",
+     "effect": {
+      "confidence": -4,
+      "reputation": 2,
+      "money": 200000
+     }
+    },
+    {
+     "label": "Seguir bancando",
+     "hint": "Lealtad cara",
+     "effect": {
+      "confidence": 4,
+      "money": -700000
+     }
+    }
+   ]
+  },
+  {
+   "id": "casino",
+   "title": "La noche previa",
+   "text": "El plantel sale y mañana hay partido.",
+   "maxAge": 30,
+   "options": [
+    {
+     "label": "Salir",
+     "hint": "Grupo feliz, piernas no",
+     "effect": {
+      "chance": {
+       "p": 0.6,
+       "good": {
+        "fitness": -6,
+        "confidence": 7
+       },
+       "bad": {
+        "fitness": -10,
+        "reputation": -7
+       }
+      }
+     }
+    },
+    {
+     "label": "Quedarte",
+     "hint": "Profesional",
+     "effect": {
+      "fitness": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "restaurante",
+   "title": "Tu restaurante",
+   "text": "Te proponen poner tu nombre.",
+   "minAge": 25,
+   "when": {
+    "money": [
+     500000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Invertir US$500 mil",
+     "hint": "Puede rendir",
+     "effect": {
+      "chance": {
+       "p": 0.45,
+       "good": {
+        "reputation": 4,
+        "money": 1200000
+       },
+       "bad": {
+        "confidence": -4,
+        "money": -500000
+       }
+      }
+     }
+    },
+    {
+     "label": "No",
+     "hint": "Tranquilidad",
+     "effect": {}
+    }
+   ]
+  },
+  {
+   "id": "franquicia-acciones",
+   "title": "Negocio de tu futuro",
+   "text": "Un fondo te ofrece entrar en un equipo de otra liga.",
+   "minAge": 30,
+   "when": {
+    "money": [
+     5000000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Poner US$5 millones",
+     "hint": "Visión o capricho",
+     "effect": {
+      "chance": {
+       "p": 0.55,
+       "good": {
+        "reputation": 5,
+        "money": 9000000
+       },
+       "bad": {
+        "confidence": -4,
+        "money": -5000000
+       }
+      }
+     }
+    },
+    {
+     "label": "Todavía no",
+     "hint": "Foco en jugar",
+     "effect": {
+      "confidence": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sindicato",
+   "title": "Representante del plantel",
+   "text": "Te proponen para el sindicato de jugadores.",
+   "minAge": 28,
+   "options": [
+    {
+     "label": "Asumir",
+     "hint": "Influencia y reuniones",
+     "effect": {
+      "fitness": -4,
+      "reputation": 7
+     }
+    },
+    {
+     "label": "Pasar",
+     "hint": "Solo jugar",
+     "effect": {
+      "confidence": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "escuela-basquet",
+   "title": "Gira en tu país",
+   "text": "Te piden dar clínicas en el verano.",
+   "when": {
+    "reputation": [
+     30,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "Recorrer todo",
+     "hint": "Ídolo en casa",
+     "effect": {
+      "fitness": -6,
+      "confidence": 5,
+      "reputation": 8
+     }
+    },
+    {
+     "label": "Un solo fin de semana",
+     "hint": "Medido",
+     "effect": {
+      "reputation": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "numero",
+   "title": "La camiseta",
+   "text": "Llega una figura que quiere tu número.",
+   "minAge": 22,
+   "options": [
+    {
+     "label": "Cedérselo",
+     "hint": "Gesto de grupo",
+     "effect": {
+      "confidence": -2,
+      "reputation": 3,
+      "money": 250000
+     }
+    },
+    {
+     "label": "Es tuyo",
+     "hint": "Carácter",
+     "effect": {
+      "confidence": 5,
+      "reputation": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "apuestas",
+   "title": "Un mensaje raro",
+   "text": "Alguien ofrece plata por información del vestuario.",
+   "options": [
+    {
+     "label": "Denunciarlo a la liga",
+     "hint": "Lo correcto",
+     "effect": {
+      "confidence": 3,
+      "reputation": 5
+     }
+    },
+    {
+     "label": "Borrarlo y callar",
+     "hint": "Puede salpicarte",
+     "effect": {
+      "chance": {
+       "p": 0.6,
+       "good": {
+        "confidence": -4
+       },
+       "bad": {
+        "confidence": -10,
+        "reputation": -15
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "arbitro",
+   "title": "El árbitro",
+   "text": "Sentís que no te cobran nada.",
+   "minAge": 22,
+   "options": [
+    {
+     "label": "Hablarle con respeto",
+     "hint": "Se gana con tiempo",
+     "effect": {
+      "confidence": 4,
+      "reputation": 2
+     }
+    },
+    {
+     "label": "Protestar fuerte",
+     "hint": "Multa posible",
+     "effect": {
+      "chance": {
+       "p": 0.4,
+       "good": {
+        "confidence": 7
+       },
+       "bad": {
+        "reputation": -4,
+        "money": -50000
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "navidad",
+   "title": "El partido de Navidad",
+   "text": "Horario central, mira el mundo entero.",
+   "roles": [
+    "Titular",
+    "Estrella"
+   ],
+   "options": [
+    {
+     "label": "Salir a lucirte",
+     "hint": "Vidriera",
+     "effect": {
+      "chance": {
+       "p": 0.55,
+       "good": {
+        "confidence": 8,
+        "reputation": 10
+       },
+       "bad": {
+        "confidence": -6,
+        "reputation": -3
+       }
+      }
+     }
+    },
+    {
+     "label": "Jugar para el equipo",
+     "hint": "Sobrio",
+     "effect": {
+      "confidence": 3,
+      "reputation": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "racha-mala",
+   "title": "Diez derrotas seguidas",
+   "text": "Nadie habla en el micro.",
+   "options": [
+    {
+     "label": "Convocar una reunión",
+     "hint": "Liderazgo",
+     "effect": {
+      "chance": {
+       "p": 0.6,
+       "good": {
+        "confidence": 8,
+        "reputation": 7
+       },
+       "bad": {
+        "confidence": -8
+       }
+      }
+     }
+    },
+    {
+     "label": "Cuidar tus números",
+     "hint": "Te sirve a vos",
+     "effect": {
+      "ovr": 1,
+      "reputation": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ovacion",
+   "title": "Vuelta a tu ex casa",
+   "text": "Volvés a una ciudad donde jugaste.",
+   "minAge": 25,
+   "options": [
+    {
+     "label": "Saludar a la gente",
+     "hint": "Buen recuerdo",
+     "effect": {
+      "confidence": 3,
+      "reputation": 4
+     }
+    },
+    {
+     "label": "Salir a romperla",
+     "hint": "Revancha",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": 10,
+        "reputation": 5
+       },
+       "bad": {
+        "confidence": -7
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "descanso-allstar",
+   "title": "El parate de febrero",
+   "text": "Podés irte a la playa o seguir.",
+   "options": [
+    {
+     "label": "Desconectar",
+     "hint": "Recuperás",
+     "effect": {
+      "fitness": 10,
+      "confidence": 4
+     }
+    },
+    {
+     "label": "Entrenar",
+     "hint": "Llegás afilado",
+     "effect": {
+      "ovr": 1,
+      "fitness": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "zurda",
+   "title": "Especialista defensivo",
+   "text": "Te ofrecen estudiar a cada rival.",
+   "options": [
+    {
+     "label": "Tomar el reto",
+     "hint": "Atrás se gana",
+     "effect": {
+      "ovr": 1,
+      "fitness": -4,
+      "reputation": 4
+     }
+    },
+    {
+     "label": "Priorizar el ataque",
+     "hint": "Lo que vende",
+     "effect": {
+      "confidence": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "leyenda-critica",
+   "title": "La leyenda te critica",
+   "text": "Un ex campeón dice por televisión que sos puro número.",
+   "minAge": 23,
+   "when": {
+    "reputation": [
+     35,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "Invitarlo a charlar",
+     "hint": "Humildad",
+     "effect": {
+      "ovr": 1,
+      "reputation": 3
+     }
+    },
+    {
+     "label": "Cruzarlo",
+     "hint": "Titulares",
+     "effect": {
+      "chance": {
+       "p": 0.5,
+       "good": {
+        "confidence": 6,
+        "reputation": 8
+       },
+       "bad": {
+        "confidence": -6,
+        "reputation": -9
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "minimo-anillo",
+   "title": "Cazar el anillo",
+   "text": "Tu agente sugiere resignar plata por un candidato.",
+   "minAge": 33,
+   "when": {
+    "money": [
+     1000000,
+     10000000000
+    ]
+   },
+   "options": [
+    {
+     "label": "Pensarlo en serio",
+     "hint": "Cabeza de campeón",
+     "effect": {
+      "ovr": 1,
+      "money": -1000000
+     }
+    },
+    {
+     "label": "Cobrar lo que valés",
+     "hint": "Dignidad",
+     "effect": {
+      "confidence": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "homenaje",
+   "title": "Récord de la franquicia",
+   "text": "Te preparan un homenaje en pleno partido.",
+   "minAge": 30,
+   "when": {
+    "reputation": [
+     60,
+     100
+    ]
+   },
+   "options": [
+    {
+     "label": "Disfrutarlo",
+     "hint": "Momento único",
+     "effect": {
+      "confidence": 8,
+      "reputation": 6
+     }
+    },
+    {
+     "label": "Que sea breve",
+     "hint": "Foco",
+     "effect": {
+      "confidence": 3,
+      "reputation": 2
+     }
+    }
+   ]
   }
  ],
  "records": [
@@ -1730,48 +2767,48 @@
    "label": "Rebotes por partido en una temporada",
    "value": 27.2,
    "holder": "Wilt Chamberlain, 1960-61",
-   "asOf": "según DINASTIA-NBA",
-   "source": "https://www.basketball-reference.com/leaders/trb_per_g_season.html"
+   "asOf": "31/12/2026",
+   "source": "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"
   },
   {
    "id": "apg",
    "label": "Asistencias por partido en una temporada",
    "value": 14.5,
    "holder": "John Stockton, 1989-90",
-   "asOf": "según DINASTIA-NBA",
-   "source": "https://www.basketball-reference.com/leaders/ast_per_g_season.html"
+   "asOf": "31/12/2026",
+   "source": "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"
   },
   {
    "id": "spg",
    "label": "Robos por partido en una temporada",
    "value": 3.67,
    "holder": "Alvin Robertson, 1985-86",
-   "asOf": "según DINASTIA-NBA",
-   "source": "https://www.basketball-reference.com/leaders/stl_per_g_season.html"
+   "asOf": "31/12/2026",
+   "source": "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"
   },
   {
    "id": "bpg",
    "label": "Tapones por partido en una temporada",
    "value": 5.56,
    "holder": "Mark Eaton, 1984-85",
-   "asOf": "según DINASTIA-NBA",
-   "source": "https://www.basketball-reference.com/leaders/blk_per_g_season.html"
+   "asOf": "31/12/2026",
+   "source": "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"
   },
   {
    "id": "wins",
    "label": "Victorias de tu equipo en una temporada",
    "value": 73,
    "holder": "Golden State Warriors, 2015-16",
-   "asOf": "según DINASTIA-NBA",
-   "source": "https://www.basketball-reference.com/leagues/NBA_2016_standings.html"
+   "asOf": "31/12/2026",
+   "source": "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_team_records"
   },
   {
    "id": "streak",
    "label": "Victorias seguidas de tu equipo",
    "value": 33,
    "holder": "Los Angeles Lakers, 1971-72",
-   "asOf": "según DINASTIA-NBA",
-   "source": "https://www.basketball-reference.com/teams/LAL/1972.html"
+   "asOf": "31/12/2026",
+   "source": "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_team_records"
   },
   {
    "id": "seasonPoints",

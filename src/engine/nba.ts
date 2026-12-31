@@ -118,7 +118,7 @@ export function playSeason(c: Career, base: World): Season {
   if (first && ppg >= 8 && roll((ppg - 7) * 0.07)) awards.push('Novato del Año');
   if (eff >= 83 && matches >= 40 && roll((eff - 82) * 0.14)) awards.push('All-Star');
   if (eff >= 88 && matches >= 60 && roll((eff - 87) * 0.12)) awards.push('All-NBA');
-  if (eff >= 93 && matches >= 65 && rank <= 4 && roll((eff - 92) * 0.06)) awards.push('MVP');
+  if (eff >= 93 && matches >= 65 && rank <= 4 && roll((eff - 92) * 0.04)) awards.push('MVP');
   if (titles.includes('Anillo') && role === 'Estrella' && roll(0.6)) awards.push('MVP de las Finales');
   if (archetype === 'todoterreno' && eff >= 86 && matches >= 60 && roll((eff - 85) * 0.04)) awards.push('Defensor del Año');
   if (role === 'Rotación' && ppg >= 13 && roll(0.15)) awards.push('Sexto Hombre del Año');

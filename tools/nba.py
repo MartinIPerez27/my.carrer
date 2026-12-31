@@ -125,19 +125,19 @@ ev("charla-veterano","Consejo de veterano","Un compañero te enseña a mirar vid
 
 W = "https://en.wikipedia.org/wiki/"
 DEC = "30/12/2026"
-# Verificados el 31/12/2026. Rebotes y asistencias por partido vienen de DINASTIA-NBA (Basketball-Reference).
+# Verificados el 31/12/2026. Los que vienen de DINASTIA-NBA también se comprobaron en Wikipedia.
 R = [
  ("points","Puntos en la carrera",43890,"LeBron James",DEC,W+"List_of_NBA_career_scoring_leaders"),
  ("rebounds","Rebotes en la carrera",23924,"Wilt Chamberlain",DEC,W+"List_of_NBA_career_rebounding_leaders"),
  ("assists","Asistencias en la carrera",15806,"John Stockton",DEC,W+"List_of_NBA_career_assists_leaders"),
  ("matches","Partidos jugados",1647,"LeBron James",DEC,W+"List_of_NBA_career_games_played_leaders"),
  ("ppg","Puntos por partido en una temporada",50.4,"Wilt Chamberlain, 1961-62","31/12/2026",W+"List_of_NBA_annual_scoring_leaders"),
- ("rpg","Rebotes por partido en una temporada",27.2,"Wilt Chamberlain, 1960-61","según DINASTIA-NBA","https://www.basketball-reference.com/leaders/trb_per_g_season.html"),
- ("apg","Asistencias por partido en una temporada",14.5,"John Stockton, 1989-90","según DINASTIA-NBA","https://www.basketball-reference.com/leaders/ast_per_g_season.html"),
- ("spg","Robos por partido en una temporada",3.67,"Alvin Robertson, 1985-86","según DINASTIA-NBA","https://www.basketball-reference.com/leaders/stl_per_g_season.html"),
- ("bpg","Tapones por partido en una temporada",5.56,"Mark Eaton, 1984-85","según DINASTIA-NBA","https://www.basketball-reference.com/leaders/blk_per_g_season.html"),
- ("wins","Victorias de tu equipo en una temporada",73,"Golden State Warriors, 2015-16","según DINASTIA-NBA","https://www.basketball-reference.com/leagues/NBA_2016_standings.html"),
- ("streak","Victorias seguidas de tu equipo",33,"Los Angeles Lakers, 1971-72","según DINASTIA-NBA","https://www.basketball-reference.com/teams/LAL/1972.html"),
+ ("rpg","Rebotes por partido en una temporada",27.2,"Wilt Chamberlain, 1960-61","31/12/2026","https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"),
+ ("apg","Asistencias por partido en una temporada",14.5,"John Stockton, 1989-90","31/12/2026","https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"),
+ ("spg","Robos por partido en una temporada",3.67,"Alvin Robertson, 1985-86","31/12/2026","https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"),
+ ("bpg","Tapones por partido en una temporada",5.56,"Mark Eaton, 1984-85","31/12/2026","https://en.wikipedia.org/wiki/List_of_NBA_regular_season_individual_records"),
+ ("wins","Victorias de tu equipo en una temporada",73,"Golden State Warriors, 2015-16","31/12/2026","https://en.wikipedia.org/wiki/List_of_NBA_regular_season_team_records"),
+ ("streak","Victorias seguidas de tu equipo",33,"Los Angeles Lakers, 1971-72","31/12/2026","https://en.wikipedia.org/wiki/List_of_NBA_regular_season_team_records"),
  ("seasonPoints","Puntos en una temporada",4029,"Wilt Chamberlain, 1961-62","31/12/2026",W+"List_of_NBA_annual_scoring_leaders"),
  ("rings","Anillos",11,"Bill Russell","31/12/2026",W+"List_of_NBA_players_with_most_championships"),
  ("mvp","Premios MVP",6,"Kareem Abdul-Jabbar","31/12/2026",W+"NBA_Most_Valuable_Player"),
@@ -148,6 +148,45 @@ R = [
  ("olympicPoints","Puntos en Juegos Olímpicos",1093,"Oscar Schmidt","04/08/2024",W+"Basketball_at_the_Summer_Olympics"),
 ]
 records = [dict(zip(("id","label","value","holder","asOf","source"), r)) for r in R]
+
+MAS = [
+ ("madrugada","Tiros al amanecer","El utilero te abre el gimnasio a las seis.",("Ir todos los días","Mejorás, dormís poco",fx(o=2,f=-8)),("Tres veces por semana","Equilibrado",fx(o=1)),{}),
+ ("libres","Los tiros libres","Fallaste dos que costaron el partido.",("Quedarte hasta meter 500","Obsesión sana",fx(c=6,f=-4)),("No darle vueltas","Confiar",risk(0.5,fx(c=5),fx(c=-8))),{}),
+ ("mano-mala","La mano débil","Todos los rivales te mandan para ese lado.",("Entrenarla en juegos","Incómodo al principio",risk(0.65,fx(o=3),fx(c=-6))),("Fuera de la cancha","Lento y seguro",fx(o=1,f=-3)),dict(maxAge=26)),
+ ("yoga","Yoga","Un veterano jura que le alargó la carrera.",("Probar","Ganás físico",fx(f=8)),("No es lo tuyo","Sin cambios",fx(c=2)),dict(minAge=28)),
+ ("conmocion","Golpe en la cabeza","Chocaste y estuviste mareado.",("Cumplir el protocolo","Lo sano",fx(f=4,c=-3)),("Decir que estás bien","Peligroso",risk(0.4,fx(r=4),fx(f=-20,r=-6))),{}),
+ ("espalda","La espalda","Te levantás duro todas las mañanas.",("Rutina de core","Constancia",fx(f=10,o=-1)),("Analgésicos y a jugar","Pan para hoy",risk(0.5,fx(c=4),fx(f=-18))),dict(minAge=29)),
+ ("peso","Volviste pesado","La balanza marca cinco kilos de más.",("Dieta estricta","Sacrificio",fx(f=10,c=-4)),("Se baja jugando","Riesgo",risk(0.4,fx(c=3),fx(f=-14,r=-5))),{}),
+ ("zaga-rival","El novato rival","Un recién llegado dice que te va a anular.",("Salir a buscarlo","Duelo de la semana",risk(0.6,fx(r=9,c=9),fx(r=-5,c=-8))),("Ignorarlo","Jugás tu partido",fx(c=2)),dict(minAge=24)),
+ ("tanking","Equipo en liquidación","La franquicia apunta al Draft y te piden jugar menos en marzo.",("Acatar","Cuidás el físico",fx(f=10,c=-6)),("Exigir jugar","La gente te banca",fx(r=5,c=3,f=-6)),{}),
+ ("asistente","Plan individual","Un asistente te ofrece una hora extra diaria.",("Aceptar","Mejorás con desgaste",fx(o=2,f=-6)),("Ver video en casa","Liviano",fx(o=1,c=-2)),dict(maxAge=27)),
+ ("banco-fria","Cuartos sin entrar","El entrenador te tuvo sentado todo el final.",("Pedir explicaciones","Puede caer mal",risk(0.55,fx(c=8),fx(c=-8,r=-3))),("Responder en la práctica","Paciencia",fx(o=1,c=-2)),dict(roles=["Promesa","Rotación"])),
+ ("jugada-final","Te dibujan la jugada","Primera vez que la última es para vos.",("Tirar","Para eso estás",risk(0.45,fx(c=15,r=8),fx(c=-9))),("Asistir al que está solo","Lectura de juego",fx(c=4,r=2)),dict(roles=["Rotación","Titular"])),
+ ("foto-rival","Foto con la camiseta equivocada","Te sacaron con los colores del clásico rival.",("Pedir disculpas","Se enfría",fx(r=-2,c=-2)),("Reírte del tema","Puede explotar",risk(0.5,fx(r=5),fx(r=-9,c=-5))),{}),
+ ("redes","Trasnoche en redes","Contestaste comentarios a las tres de la mañana.",("Contratar a alguien","Orden",fx(c=6,m=-50000)),("Seguir vos","Auténtico y expuesto",risk(0.45,fx(r=7),fx(r=-8,c=-6))),dict(when={"money":[50000,10**10]})),
+ ("documental","Documental","Una plataforma quiere seguirte toda la temporada.",("Abrir la puerta","Fama y ruido",risk(0.65,fx(r=10,m=1500000),fx(r=3,c=-10,m=1500000))),("Cerrarla","Privacidad",fx(c=5)),dict(when={"reputation":[60,100]})),
+ ("familia-cerca","La familia se muda","Quieren venir a vivir con vos.",("Traerlos","Contención",fx(c=10,m=-200000)),("Visitas cortas","Concentración",fx(o=1,c=-5)),dict(maxAge=25,when={"money":[200000,10**10]})),
+ ("hijo","Nace tu primer hijo","El parto cae en medio de una gira.",("Volver a casa","Lo que importa",fx(c=12,r=2,f=-3)),("Jugar y volver después","La prensa opina",risk(0.5,fx(r=3,c=-3),fx(r=-4,c=-8))),dict(minAge=25)),
+ ("entorno","El entorno","Amigos de la infancia viven de tu sueldo.",("Poner límites","Duele, ordena",fx(c=-4,r=2,m=200000)),("Seguir bancando","Lealtad cara",fx(c=4,m=-700000)),dict(when={"money":[2000000,10**10]})),
+ ("casino","La noche previa","El plantel sale y mañana hay partido.",("Salir","Grupo feliz, piernas no",risk(0.6,fx(c=7,f=-6),fx(f=-10,r=-7))),("Quedarte","Profesional",fx(f=4)),dict(maxAge=30)),
+ ("restaurante","Tu restaurante","Te proponen poner tu nombre.",("Invertir US$500 mil","Puede rendir",risk(0.45,fx(m=1200000,r=4),fx(m=-500000,c=-4))),("No","Tranquilidad",{}),dict(minAge=25,when={"money":[500000,10**10]})),
+ ("franquicia-acciones","Negocio de tu futuro","Un fondo te ofrece entrar en un equipo de otra liga.",("Poner US$5 millones","Visión o capricho",risk(0.55,fx(m=9000000,r=5),fx(m=-5000000,c=-4))),("Todavía no","Foco en jugar",fx(c=2)),dict(minAge=30,when={"money":[5000000,10**10]})),
+ ("sindicato","Representante del plantel","Te proponen para el sindicato de jugadores.",("Asumir","Influencia y reuniones",fx(r=7,f=-4)),("Pasar","Solo jugar",fx(c=3)),dict(minAge=28)),
+ ("escuela-basquet","Gira en tu país","Te piden dar clínicas en el verano.",("Recorrer todo","Ídolo en casa",fx(r=8,c=5,f=-6)),("Un solo fin de semana","Medido",fx(r=3)),dict(when={"reputation":[30,100]})),
+ ("numero","La camiseta","Llega una figura que quiere tu número.",("Cedérselo","Gesto de grupo",fx(r=3,c=-2,m=250000)),("Es tuyo","Carácter",fx(c=5,r=-2)),dict(minAge=22)),
+ ("apuestas","Un mensaje raro","Alguien ofrece plata por información del vestuario.",("Denunciarlo a la liga","Lo correcto",fx(r=5,c=3)),("Borrarlo y callar","Puede salpicarte",risk(0.6,fx(c=-4),fx(r=-15,c=-10))),{}),
+ ("arbitro","El árbitro","Sentís que no te cobran nada.",("Hablarle con respeto","Se gana con tiempo",fx(c=4,r=2)),("Protestar fuerte","Multa posible",risk(0.4,fx(c=7),fx(m=-50000,r=-4))),dict(minAge=22)),
+ ("navidad","El partido de Navidad","Horario central, mira el mundo entero.",("Salir a lucirte","Vidriera",risk(0.55,fx(r=10,c=8),fx(r=-3,c=-6))),("Jugar para el equipo","Sobrio",fx(c=3,r=2)),dict(roles=["Titular","Estrella"])),
+ ("racha-mala","Diez derrotas seguidas","Nadie habla en el micro.",("Convocar una reunión","Liderazgo",risk(0.6,fx(r=7,c=8),fx(c=-8))),("Cuidar tus números","Te sirve a vos",fx(o=1,r=-4)),{}),
+ ("ovacion","Vuelta a tu ex casa","Volvés a una ciudad donde jugaste.",("Saludar a la gente","Buen recuerdo",fx(r=4,c=3)),("Salir a romperla","Revancha",risk(0.5,fx(c=10,r=5),fx(c=-7))),dict(minAge=25)),
+ ("descanso-allstar","El parate de febrero","Podés irte a la playa o seguir.",("Desconectar","Recuperás",fx(f=10,c=4)),("Entrenar","Llegás afilado",fx(o=1,f=-5)),{}),
+ ("zurda","Especialista defensivo","Te ofrecen estudiar a cada rival.",("Tomar el reto","Atrás se gana",fx(o=1,r=4,f=-4)),("Priorizar el ataque","Lo que vende",fx(c=4)),{}),
+ ("leyenda-critica","La leyenda te critica","Un ex campeón dice por televisión que sos puro número.",("Invitarlo a charlar","Humildad",fx(o=1,r=3)),("Cruzarlo","Titulares",risk(0.5,fx(r=8,c=6),fx(r=-9,c=-6))),dict(minAge=23,when={"reputation":[35,100]})),
+ ("minimo-anillo","Cazar el anillo","Tu agente sugiere resignar plata por un candidato.",("Pensarlo en serio","Cabeza de campeón",fx(o=1,m=-1000000)),("Cobrar lo que valés","Dignidad",fx(c=5)),dict(minAge=33,when={"money":[1000000,10**10]})),
+ ("homenaje","Récord de la franquicia","Te preparan un homenaje en pleno partido.",("Disfrutarlo","Momento único",fx(r=6,c=8)),("Que sea breve","Foco",fx(c=3,r=2)),dict(minAge=30,when={"reputation":[60,100]})),
+]
+for id_, title, text, a, b, cond in MAS:
+    ev(id_, title, text, a, b, **cond)
 
 out = Path(__file__).resolve().parent.parent / "src/data/nba.json"
 clubs = [[BASE + i, n, c, s, a] for i, (a, n, c, s) in enumerate(F)]

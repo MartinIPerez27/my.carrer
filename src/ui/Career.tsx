@@ -1,6 +1,7 @@
 import { broken, type RecordDef } from '../engine/records';
 import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../engine/career';
+import { ambition, clubsNow } from '../engine/clubs';
 import { leagueNow, tier } from '../engine/franchises';
 import { leagueOf } from '../engine/world';
 import type { Career, Season } from '../types';
@@ -35,7 +36,7 @@ export function CareerScreen({ game, career: c, onChoose }: { game: Game; career
         <div className="flex items-center bg-[#1b2a36] px-3">{c.age} años</div>
       </div>
       <AttrBar attrs={c.attrs} delta={changed ? c.last!.delta : undefined} unit={nba ? 'US$' : '€'} />
-      <p className="px-3 py-2 text-sm text-suave">{mine ? `${mine.name}${c.ownerId !== null ? ' (a préstamo)' : ''} · ${league?.name}${nba ? ` · ${tier(leagueNow(c, world).clubs.find((k) => k.id === mine.id)!.strength)}` : ''}` : 'Sin club todavía'}</p>
+      <p className="px-3 py-2 text-sm text-suave">{mine ? `${mine.name}${c.ownerId !== null ? ' (a préstamo)' : ''} · ${league?.name} · ${nba ? tier(leagueNow(c, world).clubs.find((k) => k.id === mine.id)!.strength) : ambition(c, clubsNow(c, world), clubsNow(c, world).clubs.find((k) => k.id === mine.id)!)}` : 'Sin club todavía'}</p>
       <Trajectory game={game} history={c.history} />
 
       {showResult ? (
