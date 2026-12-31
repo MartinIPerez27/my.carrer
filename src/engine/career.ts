@@ -16,8 +16,10 @@ export function newCareer(game: Game, player: PlayerInput, seed: number): Career
   };
   c.potential = 68 + int(c, 0, 13) + (rand(c) < 0.15 ? int(c, 4, 11) : 0);
   c.attrs.ovr = int(c, 52, 60);
-  const home = game.world.leagues.find((l) => l.tier === 1 && l.country === NATION_LEAGUE[player.nation])?.id ?? 353;
-  const clubs = pick(c, game.world.clubs.filter((k) => k.leagueId === home), 3);
+  // Las inferiores pueden ser de cualquier categoría de tu país.
+  const country = NATION_LEAGUE[player.nation] ?? 'Argentina';
+  const home = game.world.leagues.filter((l) => l.country === country && l.tier <= 2).map((l) => l.id);
+  const clubs = pick(c, game.world.clubs.filter((k) => home.includes(k.leagueId)), 3);
   c.pending = {
     id: 'cantera', kind: 'cantera', title: 'Oferta de cantera',
     text: 'Tres clubes te quieren en sus inferiores. ¿Dónde arrancás?',

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import extra from '../src/data/extra.json';
 import football from '../src/data/football.json';
 import { choose, newCareer, type Game } from '../src/engine/career';
 import { rand } from '../src/engine/rng';
@@ -7,7 +8,7 @@ import { buildWorld, type Catalog } from '../src/engine/world';
 import type { Career, EventDef, Option, Position, Rhythm } from '../src/types';
 
 const catalog = JSON.parse(readFileSync('public/data/fc27.json', 'utf8')) as Catalog;
-const game: Game = { world: buildWorld(catalog), events: football.events as unknown as EventDef[] };
+const game: Game = { world: buildWorld(catalog, extra), events: football.events as unknown as EventDef[] };
 
 type Strategy = (c: Career, dice: { rng: number }) => number;
 const random: Strategy = (c, d) => Math.floor(rand(d) * c.pending!.options.length);
@@ -98,6 +99,18 @@ describe('motor de fútbol', () => {
     expect(b.ballon).toBeLessThan(0.25);
     expect(b.peak).toBeGreaterThan(a.peak + 1);
   }, 120_000);
+
+  it('cada liga mantiene su tamaño y hay ascensos en Argentina, Brasil y México', () => {
+    const size = (c: Career | null, id: number) => game.world.clubs.filter((k) => (c?.moved[k.id] ?? k.leagueId) === id).length;
+    const { c } = play(5);
+    for (const l of game.world.leagues) expect(size(c, l.id), l.name).toBe(size(null, l.id));
+    for (const pais of ['Argentina', 'Brasil', 'México']) {
+      const primera = game.world.leagues.find((l) => l.country === pais && l.tier === 1)!;
+      expect(size(null, primera.id)).toBeGreaterThanOrEqual(18);
+      expect(game.world.clubs.some((k) => k.leagueId !== primera.id && c.moved[k.id] === primera.id), pais).toBe(true);
+    }
+    expect(new Set(game.world.clubs.map((k) => k.id)).size).toBe(game.world.clubs.length);
+  });
 
   it('hay ascensos y descensos', () => {
     const { c } = play(5);

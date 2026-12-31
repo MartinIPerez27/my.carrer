@@ -23,7 +23,7 @@ Si el repo cambia de nombre, el workflow ajusta la ruta solo. Para otro hosting,
 
 ## Datos
 
-Los clubes, jugadores y escudos salen de las páginas de ratings de EA SPORTS FC 27. Las marcas son de sus dueños; este es un proyecto personal, sin relación con EA ni con los clubes.
+Los clubes, jugadores y escudos salen de las páginas de ratings de EA SPORTS FC 27. Las ligas que EA no trae (Brasileirão, Série B, Primera Nacional y Liga de Expansión MX, temporada 2026) usan la lista y los escudos de ESPN, con el nivel de cada club estimado en `tools/extra.py`. Las marcas son de sus dueños; este es un proyecto personal, sin relación con EA ni con los clubes.
 
 ```bash
 npm run datos                # vuelve a bajar el catálogo y regenera los eventos

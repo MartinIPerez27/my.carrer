@@ -13,6 +13,9 @@ from pathlib import Path
 ROOT = "https://www.ea.com/games/ea-sports-fc/ratings/leagues-ratings/"
 OUT = Path(__file__).resolve().parent.parent / "public/data/fc27.json"
 
+# EA se come los acentos en algunos nombres.
+FIX = {"FC Jurez": "FC Juárez", "Club Len": "Club León", "Atltico de SL": "Atlético de San Luis", "Quertaro FC": "Querétaro FC"}
+
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"
@@ -69,7 +72,7 @@ def main():
                 t = p.get("team")
                 if not t:
                     continue
-                clubs[t["id"]] = [t["id"], t["label"], lid, t.get("imageUrl") or ""]
+                clubs[t["id"]] = [t["id"], FIX.get(t["label"], t["label"]), lid, t.get("imageUrl") or ""]
                 name = p.get("commonName") or f"{p['firstName']} {p['lastName']}".strip()
                 year = int(p["birthdate"].split()[0].split("/")[-1])
                 players[p["id"]] = [name, p["overallRating"], p["position"]["shortLabel"], year,

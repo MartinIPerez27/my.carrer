@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import extra from './data/extra.json';
 import football from './data/football.json';
 import type { Game } from './engine/career';
 import { buildWorld, type Catalog } from './engine/world';
@@ -12,7 +13,7 @@ const root = createRoot(document.getElementById('root')!);
 fetch(`${import.meta.env.BASE_URL}data/fc27.json`)
   .then((r) => r.json() as Promise<Catalog>)
   .then((catalog) => {
-    const game: Game = { world: buildWorld(catalog), events: football.events as unknown as EventDef[] };
+    const game: Game = { world: buildWorld(catalog, extra), events: football.events as unknown as EventDef[] };
     root.render(<StrictMode><App game={game} /></StrictMode>);
   })
   .catch(() => root.render(<p className="p-6">No pude cargar los datos. Revisá la conexión y recargá.</p>));

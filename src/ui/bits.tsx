@@ -7,9 +7,19 @@ export const money = (n: number) => {
 };
 
 export function Crest({ club, size = 44 }: { club: Club | undefined; size?: number }) {
+  const [failed, setFailed] = useState<number>();
   if (!club) return <span aria-hidden style={{ width: size, height: size }} />;
+  // Algunos clubes no tienen escudo disponible: van sus iniciales.
+  if (failed === club.id) {
+    return (
+      <span aria-hidden className="grid shrink-0 place-items-center rounded-full bg-slate-600 font-marcador font-extrabold text-white"
+        style={{ width: size, height: size, fontSize: size * 0.4 }}>
+        {club.name.split(' ').map((w) => w[0]).join('').slice(0, 3)}
+      </span>
+    );
+  }
   return (
-    <img src={`${import.meta.env.BASE_URL}crests/${club?.id}.png`} alt="" width={size} height={size}
+    <img src={`${import.meta.env.BASE_URL}crests/${club.id}.png`} alt="" width={size} height={size} onError={() => setFailed(club.id)}
       className="shrink-0 object-contain" style={{ width: size, height: size }} />
   );
 }
