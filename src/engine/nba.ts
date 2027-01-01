@@ -1,7 +1,8 @@
-import type { Career, Club, Decision, NbaPosition, Option, PlayerInput, Role, Season, World } from '../types';
+import type { Career, Club, Decision, NbaPosition, Option, PlayerInput, Role, Season, SeriesResult, World } from '../types';
 import { clamp, int, rand } from './rng';
 import { leagueNow, offseason, tier } from './franchises';
 import { effective } from './season';
+import { marketValue, nbaStats, series } from './stats';
 import { styleOf } from './styles';
 import { clubById } from './world';
 
@@ -104,15 +105,46 @@ export function playSeason(c: Career, base: World): Season {
   const titles: string[] = [];
   const awards: string[] = [];
   const other = conf(club.leagueId === EAST ? WEST : EAST);
-  if (rank <= 8) {
-    const power = club.strength + boost;
-    const beats = (rival: number) => rand(c) < 1 / (1 + Math.exp(-(power - rival) / 2.5));
-    const rivals = [mine[8 - rank]![0], mine[int(c, 0, 3)]![0], mine[int(c, 0, 1)]![0], other[int(c, 0, 1)]![0]];
-    let wins = 0;
-    while (wins < 4 && beats(rivals[wins]!.strength)) wins++;
-    if (wins >= 3) titles.push('Campeón de Conferencia');
-    if (wins === 4) titles.push('Anillo');
+  const power = club.strength + boost;
+  const run: SeriesResult[] = [];
+  const play = (stage: string, rival: Club, to: number) => {
+    const r = series(c, stage, rival.name, power - rival.strength, to);
+    run.push(r);
+    return r.won;
+  };
+  const someone = (list: (readonly [Club, number])[], top: number) => {
+    const pool = list.slice(0, top).map(([k]) => k).filter((k) => k.id !== club.id);
+    return pool[int(c, 0, pool.length - 1)]!;
+  };
+
+  // Copa NBA: grupo de cuatro partidos y, si ganás tres, cuartos, semifinal y final a partido único.
+  let groupWins = 0;
+  for (let i = 0; i < 4; i++) if (rand(c) < 1 / (1 + Math.exp(-(power - 79) / 8))) groupWins++;
+  run.push({ stage: 'Copa NBA · Grupo', rival: '', mine: groupWins, theirs: 4 - groupWins, won: groupWins >= 3 });
+  if (groupWins >= 3 && play('Copa NBA · Cuartos', someone(mine, 6), 1) && play('Copa NBA · Semifinal', someone(mine, 4), 1)
+    && play('Copa NBA · Final', someone(other, 4), 1)) titles.push('Copa NBA');
+
+  // Play-in para los puestos 7 a 10: 7 y 8 tienen dos chances; 9 y 10 tienen que ganar dos.
+  let inside = rank <= 6;
+  if (rank === 7 || rank === 8) inside = play('Play-in', mine[rank === 7 ? 7 : 6]![0], 1) || play('Play-in · Segunda chance', mine[8]![0], 1);
+  else if (rank === 9 || rank === 10) inside = play('Play-in', mine[rank === 9 ? 9 : 8]![0], 1) && play('Play-in · Segundo partido', mine[7]![0], 1);
+
+  let champion: Club | undefined;
+  if (inside) {
+    const seed = Math.min(rank, 8);
+    const rounds: [string, Club][] = [
+      ['Primera ronda', mine[Math.min(7, 8 - seed)]![0]],
+      ['Semifinal de conferencia', someone(mine, 4)],
+      ['Final de conferencia', someone(mine, 2)],
+      ['Finales NBA', someone(other, 2)],
+    ];
+    let won = 0;
+    while (won < 4 && play(rounds[won]![0], rounds[won]![1], 4)) won++;
+    if (won >= 3) titles.push('Campeón de Conferencia');
+    if (won === 4) titles.push('Anillo');
+    else if (won === 3) champion = rounds[3]![1];
   }
+  champion ??= titles.includes('Anillo') ? undefined : someone(rand(c) < 0.5 ? mine : other, 3);
 
   const first = c.history.length === 0;
   const roll = (p: number) => rand(c) < clamp(p, 0, 0.9);
@@ -121,6 +153,7 @@ export function playSeason(c: Career, base: World): Season {
   if (eff >= 88 && matches >= 60 && roll((eff - 87) * 0.12)) awards.push('All-NBA');
   if (eff >= 93 && matches >= 65 && rank <= 4 && roll((eff - 92) * 0.04)) awards.push('MVP');
   if (titles.includes('Anillo') && role === 'Estrella' && roll(0.6)) awards.push('MVP de las Finales');
+  if (titles.includes('Copa NBA') && role === 'Estrella' && roll(0.6)) awards.push('MVP de la Copa');
   if (style.dpoy && eff >= 86 && matches >= 60 && roll((eff - 85) * 0.04)) awards.push('Defensor del Año');
   if (role === 'Rotación' && ppg >= 13 && roll(0.15)) awards.push('Sexto Hombre del Año');
   if (ppg >= 29 && matches >= 60 && roll(0.6)) awards.push('Máximo anotador');
@@ -146,7 +179,12 @@ export function playSeason(c: Career, base: World): Season {
 
   const news = offseason(c, world, [...mine, ...other].sort((a, b) => a[1] - b[1]).map(([k]) => k));
 
-  return { news, year: c.year, age: c.age, clubId: club.id, leagueId: club.leagueId, leagueName: world.leagues.find((l) => l.id === club.leagueId)!.name,
+  const { rating, stats } = nbaStats(c, { matches, minutes: MINUTES[role], ppg, apg, rpg, spg, bpg, titles: titles.length, shooter: c.player.archetype === 'tirador' });
+  const notes = injured ? [`Te lesionaste por llegar con poco físico: jugaste ${matches} de 82.`] : [];
+  if (role === 'Promesa') notes.push('Pocos minutos: tu nivel está por debajo del plantel.');
+  if (champion) news.unshift(`Campeón de la NBA: ${champion.name}.`);
+
+  return { news, notes, run, rating, stats, value: marketValue(a.ovr, c.age, true), year: c.year, age: c.age, clubId: club.id, leagueId: club.leagueId, leagueName: world.leagues.find((l) => l.id === club.leagueId)!.name,
     role, matches, goals: Math.round(ppg * matches), assists: Math.round(apg * matches), rebounds: Math.round(rpg * matches),
     steals: Math.round(spg * matches), blocks: Math.round(bpg * matches), wins, streak, cleanSheets: 0,
     leaguePosition: rank, ovr: a.ovr, titles, awards, caps, natGoals };

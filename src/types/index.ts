@@ -42,6 +42,8 @@ export interface EventDef {
   options: Option[];
 }
 
+export interface SeriesResult { stage: string; rival: string; mine: number; theirs: number; won: boolean }
+
 export interface Season {
   year: number;
   age: number;
@@ -60,6 +62,15 @@ export interface Season {
   wins?: number;
   streak?: number;
   news?: string[];
+  /** Nota de la temporada (1 a 10) y valor de mercado al terminarla. */
+  rating?: number;
+  value?: number;
+  /** Estadísticas propias de cada deporte: ver ui/labels.ts. */
+  stats?: Record<string, number>;
+  /** NBA: Copa y playoffs, cruce por cruce. */
+  run?: SeriesResult[];
+  /** Por qué la temporada salió como salió. */
+  notes?: string[];
   assists: number;
   cleanSheets: number;
   leaguePosition: number;
@@ -114,6 +125,8 @@ export interface Career {
   history: Season[];
   pending: Decision | null;
   /** Lo que provocó la última elección, sin mezclar con la temporada. */
-  last: { title: string; choice: string; delta: Attrs; seasons: number } | null;
+  last: { title: string; choice: string; delta: Attrs; seasons: number; outcome?: 'bien' | 'mal' } | null;
+  /** Tienda: gente que te acompaña (se paga por temporada) y cosas que compraste. */
+  shop?: { staff: string[]; owned: string[] };
   retired: boolean;
 }

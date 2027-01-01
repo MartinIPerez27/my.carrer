@@ -2,7 +2,9 @@ import { count, shareText, summarize } from '../engine/summary';
 import type { Game } from '../engine/career';
 import type { Career } from '../types';
 import { Button, Crest, money, useToast } from './bits';
+import { avgRating, extraStats, mainStats } from './labels';
 import { Records } from './Records';
+import { Grid } from './Stats';
 
 export function Summary({ career: c, game, saved, onSave }: { career: Career; game: Game; saved: boolean; onSave?: () => void }) {
   const { world } = game;
@@ -35,6 +37,11 @@ export function Summary({ career: c, game, saved, onSave }: { career: Career; ga
       </ul>
       <p className="rounded-2xl bg-panel p-4 text-sm"><b>Títulos:</b> {list(r.titles)}<br /><b>Premios:</b> {list(r.awards)}
         {r.best && <><br /><b>Mejor temporada:</b> a los {r.best.age} en {r.club(r.best.clubId)}</>}</p>
+      <section className="space-y-2 rounded-3xl bg-panel p-3">
+        <h2 className="text-base">Tus números{nba ? ' por partido' : ''} · Valoración {avgRating(c.history)}</h2>
+        <Grid cells={mainStats(c, c.history)} columns={nba || gk ? 3 : 4} />
+        <Grid cells={extraStats(c, c.history)} columns={4} />
+      </section>
       <Records careers={[c]} game={game} />
       <Button onClick={copy}>Copiar resumen</Button>
       {onSave && <Button kind="ghost" disabled={saved} onClick={onSave}>{saved ? 'Guardada en el Salón' : 'Guardar en el Salón de la Fama'}</Button>}

@@ -21,3 +21,8 @@ button { @apply cursor-pointer select-none; touch-action: manipulation; }
 .sube { animation: sube .5s ease-out; }
 @keyframes sube { from { opacity: 0; transform: translateY(8px) scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .entra, .sube { animation: none; } }
+.papel { position: absolute; top: -12px; width: 8px; height: 14px; animation: caer 2.6s linear infinite; }
+@keyframes caer { to { transform: translateY(105vh) rotate(720deg); } }
+.trofeo { animation: trofeo .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes trofeo { from { opacity: 0; transform: scale(.3) rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .papel { display: none; } .trofeo { animation: none; } }

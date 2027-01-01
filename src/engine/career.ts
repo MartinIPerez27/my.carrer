@@ -2,6 +2,7 @@ import type { Career, Club, Decision, Effect, EventDef, Option, PlayerInput, Wor
 import { clamp, int, rand } from './rng';
 import { ambition, clubsNow } from './clubs';
 import * as nba from './nba';
+import { items } from './shop';
 import type { RecordDef } from './records';
 import { playSeason, roleAt, salary } from './season';
 import { clubById, leagueOf } from './world';
@@ -44,10 +45,10 @@ export function choose(game: Game, prev: Career, index: number): Career {
   const option = d?.options[index];
   if (!d || !option) throw new Error('No hay una decisión con esa opción');
   c.pending = null;
-  apply(c, option.effect);
+  const outcome = apply(c, option.effect);
   const delta = { ...c.attrs };
   for (const k of Object.keys(delta) as (keyof typeof delta)[]) delta[k] -= prev.attrs[k];
-  c.last = { title: d.title, choice: option.label, delta, seasons: prev.history.length };
+  c.last = { title: d.title, choice: option.label, delta, seasons: prev.history.length, outcome };
   if (c.retired) { delete c.power; return c; }
 
   if (d.kind === 'cantera') {
@@ -65,7 +66,7 @@ export function choose(game: Game, prev: Career, index: number): Career {
 const isNba = (c: Career) => c.player.sport === 'nba';
 const market = (game: Game, c: Career) => (isNba(c) ? nba.summer(c, game.world) : summerMarket(game, c));
 
-function apply(c: Career, e: Effect): void {
+function apply(c: Career, e: Effect): 'bien' | 'mal' | undefined {
   const a = c.attrs;
   if (e.ovr) {
     a.ovr = clamp(a.ovr + e.ovr, 30, 99);
@@ -81,7 +82,45 @@ function apply(c: Career, e: Effect): void {
     c.clubId = e.clubId;
   }
   if (e.retire) c.retired = true;
-  if (e.chance) apply(c, rand(c) < e.chance.p ? e.chance.good : e.chance.bad);
+  if (!e.chance) return;
+  const ok = rand(c) < e.chance.p;
+  apply(c, ok ? e.chance.good : e.chance.bad);
+  return ok ? 'bien' : 'mal';
+}
+
+/** Compra algo o, si es personal, lo contrata o lo despide. No modifica `prev`. */
+export function buy(prev: Career, id: string): Career {
+  const item = items(prev.player.sport ?? 'football').find((x) => x.id === id);
+  if (!item) return prev;
+  const c = structuredClone(prev);
+  const shop = (c.shop ??= { staff: [], owned: [] });
+  if (item.kind === 'staff') {
+    if (shop.staff.includes(id)) shop.staff = shop.staff.filter((x) => x !== id);
+    else if (c.attrs.money >= item.price) shop.staff.push(id);
+    else return prev;
+  } else {
+    if (shop.owned.includes(id) || c.attrs.money < item.price) return prev;
+    shop.owned.push(id);
+    c.attrs.money -= item.price;
+    if (item.effect) apply(c, item.effect);
+  }
+  return c;
+}
+
+/** Al final de la temporada se paga al personal y cobran los negocios. */
+function payday(c: Career): void {
+  const season = c.history.at(-1)!;
+  for (const item of items(c.player.sport ?? 'football')) {
+    if (item.income && c.shop?.owned.includes(item.id)) c.attrs.money += item.income;
+    if (!c.shop?.staff.includes(item.id)) continue;
+    if (c.attrs.money >= item.price) {
+      c.attrs.money -= item.price;
+      if (item.effect) apply(c, item.effect);
+    } else {
+      c.shop.staff = c.shop.staff.filter((x) => x !== item.id);
+      (season.notes ??= []).push(`No te alcanzó la plata: se fue tu ${item.name.toLowerCase()}.`);
+    }
+  }
 }
 
 /** Arranca una temporada. En las que no toca decidir, se juega sola. */
@@ -115,6 +154,7 @@ function closeSeason(game: Game, c: Career): Career {
 
 function advance(game: Game, c: Career): void {
   c.history.push(isNba(c) ? nba.playSeason(c, game.world) : playSeason(c, game.world));
+  payday(c);
   c.year++;
   c.age++;
   if (mustRetire(c)) delete c.power; // ya no hace falta y ocupa lugar en el guardado

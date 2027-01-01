@@ -1,6 +1,6 @@
 import { Play, Settings, Shirt, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { choose, newCareer } from '../engine/career';
+import { buy, choose, newCareer } from '../engine/career';
 import { summarize } from '../engine/summary';
 import { backup, loadHall, loadSave, loadSound, restore, write, type Games } from '../storage';
 import type { Career } from '../types';
@@ -85,7 +85,7 @@ export function App({ games }: { games: Games }) {
         ) : career.retired ? (
           <Summary career={career} game={gameOf(career)} saved={saved} onSave={toHall} />
         ) : (
-          <CareerScreen game={gameOf(career)} career={career} onChoose={(i) => { if (sound) beep(); keep(choose(gameOf(career), career, i)); }} />
+          <CareerScreen game={gameOf(career)} career={career} onChoose={(i) => { if (sound) beep(); keep(choose(gameOf(career), career, i)); }} onBuy={(id) => keep(buy(career, id))} />
         ))}
 
         {tab === 'salon' && (open !== null && hall[open] ? (

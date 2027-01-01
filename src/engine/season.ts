@@ -1,5 +1,6 @@
 import type { Career, Club, FootballPosition, Role, Season, World } from '../types';
 import { clubsNow, evolve } from './clubs';
+import { footballStats, marketValue } from './stats';
 import { spotOf, styleOf } from './styles';
 import { clamp, int, rand } from './rng';
 import { clubCups, ELITE, nationalYear } from './tournaments';
@@ -80,9 +81,14 @@ export function playSeason(c: Career, base: World): Season {
   a.reputation = clamp(a.reputation + Math.round(clamp(stage * minutes, -3, 6) + Math.min(3, titles.length) * 3 + awards.length * 8 + (style.reputation ?? 0) - (c.age > 33 ? 3 : 0)), 0, 100);
   a.money += salary(a.ovr) + Math.round(a.reputation ** 2 * 120);
 
+  const { rating, stats } = footballStats(c, { matches, goals, assists, cleanSheets, eff, level: club.strength, titles: titles.length });
+  const notes = injured ? [`Te lesionaste por llegar con poco físico: jugaste ${matches} partidos.`] : [];
+  if (role === 'Promesa') notes.push('Jugaste poco: tu nivel está por debajo del plantel.');
+  const champion = table[0]!;
   const news = evolve(c, base, before);
+  if (complete && champion.id !== club.id) news.unshift(`Campeón de ${league.name}: ${champion.name}.`);
 
-  return { news, year: c.year, age: c.age, clubId: club.id, leagueId, leagueName: league.name, role, matches, goals, assists, cleanSheets,
+  return { news, notes, rating, stats, value: marketValue(a.ovr, c.age, false), year: c.year, age: c.age, clubId: club.id, leagueId, leagueName: league.name, role, matches, goals, assists, cleanSheets,
     leaguePosition, ovr: a.ovr, titles, awards, move, caps: nat.caps, natGoals: nat.goals, worldCupGoals: nat.worldCupGoals };
 }
 
